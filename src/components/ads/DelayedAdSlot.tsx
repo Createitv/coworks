@@ -19,8 +19,6 @@ import { useEffect, useRef } from "react";
  * is plain lazy-loading rather than cloaking.
  */
 const AD_SCRIPT_SRC = "https://bicea.org/21/ccf1d816221458fcebeeff57a7becd42";
-const ADSENSE_SCRIPT_SRC =
-  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3775964724446697";
 const AD_CONTAINER_ID = "container-ccf1d816221458fcebeeff57a7becd42";
 const AD_DELAY_MS = 3500;
 const EMPTY_SLOT_CHECK_MS = 2000;
@@ -44,14 +42,6 @@ export function DelayedAdSlot() {
       script.async = true;
       script.setAttribute("data-cfasync", "false");
       document.body.appendChild(script);
-
-      if (!document.querySelector(`script[src="${ADSENSE_SCRIPT_SRC}"]`)) {
-        const adsenseScript = document.createElement("script");
-        adsenseScript.src = ADSENSE_SCRIPT_SRC;
-        adsenseScript.async = true;
-        adsenseScript.crossOrigin = "anonymous";
-        document.head.appendChild(adsenseScript);
-      }
 
       // Overlay / social-bar formats append themselves to <body> and never
       // fill this container. Collapse the placeholder so the footer is not
