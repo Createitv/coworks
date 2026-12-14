@@ -1,18 +1,17 @@
 "use client";
 
-import { siteBrand } from "@/lib/site";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import Image from "next/image";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { GuideLinks } from "./GuideLinks";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDarkMode, setDarkMode] = useState(true);
+  const [isDarkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    const dark = localStorage.getItem("theme") !== "light";
+    const dark = localStorage.getItem("theme") === "dark";
     setDarkMode(dark);
     document.documentElement.classList.toggle("dark", dark);
   }, []);
@@ -25,22 +24,18 @@ export function Navigation() {
   }
 
   return (
-    <nav aria-label="Main navigation" className="sticky top-0 z-30 border-b border-black/10 bg-[#f7f7f0]/90 backdrop-blur dark:border-white/10 dark:bg-black/75">
+    <nav
+      aria-label="Main navigation"
+      className="sticky top-0 z-30 border-b border-[#e8e6dc] bg-[#faf9f5]/92 backdrop-blur-md dark:border-white/10 dark:bg-[#141413]/90"
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
-          <Image
-            src={siteBrand.path}
-            alt=""
-            width={44}
-            height={44}
-            className="h-11 w-11 rounded-lg border border-black/10 object-cover dark:border-white/20"
-            priority
-          />
+          <BrandMark className="h-9 w-9 shrink-0 shadow-xs" />
           <div>
-            <p className="text-base font-semibold text-[#0b0b0b] dark:text-white">
+            <p className="font-serif text-base font-semibold tracking-tight text-[#141413] dark:text-[#faf9f5]">
               Coworks.dev
             </p>
-            <p className="text-xs uppercase tracking-[0.3em] text-black/60 dark:text-white/60">
+            <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#141413]/55 dark:text-[#faf9f5]/55">
               Independent guide
             </p>
           </div>
@@ -50,30 +45,33 @@ export function Navigation() {
           <GuideLinks />
         </div>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
           <button
             onClick={onToggleTheme}
-            className="flex items-center gap-2 rounded-full border border-black/10 px-3 py-2 text-sm font-semibold text-black transition hover:border-black dark:border-white/20 dark:text-white dark:hover:border-white"
+            className="flex h-9 items-center gap-1.5 rounded-full border border-[#e8e6dc] bg-white/70 px-3 text-xs font-semibold text-[#141413] transition hover:border-[#141413]/35 dark:border-white/15 dark:bg-white/5 dark:text-[#faf9f5] dark:hover:border-white/40"
             aria-label="Toggle theme"
           >
             {isDarkMode ? (
               <>
-                <Sun className="h-4 w-4" /> Light
+                <Sun className="h-3.5 w-3.5" /> Light
               </>
             ) : (
               <>
-                <Moon className="h-4 w-4" /> Dark
+                <Moon className="h-3.5 w-3.5" /> Dark
               </>
             )}
           </button>
-          <Link href="/resources" className="rounded-full bg-[#f7d793] px-4 py-2 text-sm font-semibold text-black hover:bg-[#edc575]">
-            Find resources
+          <Link
+            href="/docs/setup"
+            className="inline-flex h-9 items-center rounded-full bg-[#141413] px-4 text-xs font-semibold text-[#faf9f5] transition hover:bg-[#2c2b29] dark:bg-[#faf9f5] dark:text-[#141413] dark:hover:bg-[#e8e6dc]"
+          >
+            Get started
           </Link>
         </div>
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="rounded-full border border-black/10 p-2 text-black dark:border-white/20 dark:text-white lg:hidden"
+          className="rounded-full border border-[#e8e6dc] p-2 text-[#141413] dark:border-white/15 dark:text-[#faf9f5] lg:hidden"
           aria-label="Toggle navigation"
           aria-expanded={isOpen}
         >
@@ -82,7 +80,7 @@ export function Navigation() {
       </div>
 
       {isOpen && (
-        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-black/10 px-4 py-4 dark:border-white/10 lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#e8e6dc] bg-[#faf9f5] px-4 py-4 dark:border-white/10 dark:bg-[#141413] lg:hidden">
           <GuideLinks mobile onNavigate={() => setIsOpen(false)} />
           <div className="mt-4 flex flex-col gap-3">
             <button
@@ -90,7 +88,7 @@ export function Navigation() {
                 onToggleTheme();
                 setIsOpen(false);
               }}
-              className="flex items-center justify-center gap-2 rounded-full border border-black/10 px-4 py-3 text-sm font-semibold text-black dark:border-white/20 dark:text-white"
+              className="flex items-center justify-center gap-2 rounded-full border border-[#e8e6dc] px-4 py-2.5 text-sm font-semibold text-[#141413] dark:border-white/15 dark:text-[#faf9f5]"
             >
               {isDarkMode ? (
                 <>
@@ -102,8 +100,12 @@ export function Navigation() {
                 </>
               )}
             </button>
-            <Link href="/resources" onClick={() => setIsOpen(false)} className="rounded-full bg-[#f7d793] px-4 py-3 text-center text-sm font-semibold text-black">
-              Find resources
+            <Link
+              href="/docs/setup"
+              onClick={() => setIsOpen(false)}
+              className="rounded-full bg-[#141413] px-4 py-2.5 text-center text-sm font-semibold text-[#faf9f5] dark:bg-[#faf9f5] dark:text-[#141413]"
+            >
+              Get started
             </Link>
           </div>
         </div>

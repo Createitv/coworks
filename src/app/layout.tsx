@@ -61,8 +61,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#141413" },
   ],
 };
 
@@ -73,17 +73,17 @@ export default function RootLayout({
 }>) {
   const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 
-  // Inline script to set theme before page renders (prevents flash)
+  // Inline script to set theme before page renders (defaults to warm ivory light mode)
   const themeScript = `
     (function() {
       try {
-        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light');
+        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
       } catch {}
     })();
   `;
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
