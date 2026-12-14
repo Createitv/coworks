@@ -27,6 +27,14 @@ const expectedIntentPages = [
   "for-finance-and-legal",
   "for-marketing-and-seo",
   "best-ai-coworkers-2026",
+  "claude-cowork-memory",
+  "claude-cowork-computer-use",
+  "powerpoint-and-presentations",
+  "for-sales-and-crm",
+  "for-hr-and-recruiting",
+  "claude-cowork-changelog",
+  "open-source-alternatives",
+  "case-studies",
 ] as const;
 
 test("publishes each priority search intent as a discoverable guide", () => {

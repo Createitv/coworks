@@ -57,7 +57,7 @@ const capabilities = [
     icon: FileSpreadsheet,
   },
   {
-    title: "55 Reviewed Plugins & MCPs",
+    title: "70 Reviewed Plugins & MCPs",
     description: "Every connector documents official provenance, permission boundaries, risks, and a read-only safe first test.",
     href: "/docs/mcp-servers-guide",
     icon: Plug,
@@ -151,8 +151,8 @@ const exercises = [
 ];
 
 const library = [
-  { title: "45 Written Guides", description: "Setup, pricing, comparisons, Excel, PDF, security", href: "/docs", icon: BookOpen },
-  { title: "55 Plugins & MCPs", description: "Reviewed compatibility, permissions & safe tests", href: "/library", icon: Plug },
+  { title: "53 Written Guides", description: "Setup, pricing, comparisons, Excel, PDF, slides, security", href: "/docs", icon: BookOpen },
+  { title: "70 Plugins & MCPs", description: "Reviewed compatibility, permissions & safe tests", href: "/library", icon: Plug },
   { title: "24 Video Walkthroughs", description: "Curated official and community tutorials", href: "/videos", icon: Play },
   { title: "Search All Resources", description: "Filter guides, templates, MCPs, and videos", href: "/resources", icon: Search },
 ];

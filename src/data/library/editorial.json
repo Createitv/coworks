@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:35:00Z",
+  "generatedAt": "2026-12-14T16:00:00Z",
   "categories": [
     {
       "slug": "work-planning",
@@ -18,7 +18,9 @@
             "enterprise-search-plugin",
             "notion-mcp",
             "asana-mcp",
-            "confluence-mcp"
+            "confluence-mcp",
+            "claude-mem-skill",
+            "memory-mcp"
           ]
         },
         {
@@ -36,7 +38,8 @@
             "gitlab-mcp",
             "sentry-mcp",
             "datadog-mcp",
-            "zendesk-mcp"
+            "zendesk-mcp",
+            "posthog-mcp"
           ]
         }
       ]
@@ -57,7 +60,8 @@
             "legal-plugin",
             "notion-mcp",
             "airtable-mcp",
-            "confluence-mcp"
+            "confluence-mcp",
+            "filesystem-mcp"
           ]
         }
       ]
@@ -80,7 +84,9 @@
             "salesforce-mcp",
             "zendesk-mcp",
             "intercom-mcp",
-            "discord-mcp"
+            "discord-mcp",
+            "twilio-mcp",
+            "resend-mcp"
           ]
         }
       ]
@@ -100,7 +106,11 @@
             "data-plugin",
             "product-management-plugin",
             "context7-mcp",
-            "bigquery-mcp"
+            "bigquery-mcp",
+            "brave-search-mcp",
+            "exa-mcp",
+            "perplexity-mcp",
+            "puppeteer-mcp"
           ]
         },
         {
@@ -115,7 +125,9 @@
             "notion-mcp",
             "figma-mcp",
             "shopify-mcp",
-            "intercom-mcp"
+            "intercom-mcp",
+            "resend-mcp",
+            "posthog-mcp"
           ]
         }
       ]
@@ -142,7 +154,10 @@
             "bigquery-mcp",
             "snowflake-mcp",
             "shopify-mcp",
-            "zendesk-mcp"
+            "zendesk-mcp",
+            "aws-mcp",
+            "mongodb-mcp",
+            "posthog-mcp"
           ]
         }
       ]
@@ -182,7 +197,16 @@
             "sentry-mcp",
             "datadog-mcp",
             "cloudflare-mcp",
-            "vercel-mcp"
+            "vercel-mcp",
+            "claude-mem-skill",
+            "puppeteer-mcp",
+            "filesystem-mcp",
+            "memory-mcp",
+            "aws-mcp",
+            "docker-mcp",
+            "kubernetes-mcp",
+            "mongodb-mcp",
+            "redis-mcp"
           ]
         }
       ]
@@ -2486,6 +2510,546 @@
         "Confluence MCP",
         "Atlassian Confluence MCP Claude",
         "connect Confluence to Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "claude-mem-skill",
+      "name": "Claude Mem (Persistent Memory Pattern)",
+      "summary": "Structured cross-session memory workflow that captures verified decisions and workspace notes into compact Markdown summaries.",
+      "type": "skill",
+      "sourceClass": "community",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/memory",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Applies structured Markdown memory files compatible with Claude Desktop workspaces and Claude Code.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read/write access to a dedicated project memory Markdown file"
+      ],
+      "risks": [
+        "Unpruned memory files accumulate stale context and silently inflate token usage"
+      ],
+      "safeTest": "Keep a single project-memory.md under 100 lines and verify Claude cites only dated decisions from it.",
+      "categories": [
+        "work-planning",
+        "build-automate"
+      ],
+      "scenarios": [
+        "meeting-prep",
+        "product-triage"
+      ],
+      "keywords": [
+        "Claude mem",
+        "Claude Cowork memory",
+        "persistent memory Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "brave-search-mcp",
+      "name": "Brave Search MCP",
+      "summary": "Run independent web and news queries inside Claude workflows with explicit URL citations and fresh SERP snippets.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://brave.com/search/api/",
+      "homepage": "https://brave.com/search/api/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Brave Search API is widely supported via MCP for read-only web and local search queries.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Brave Search API key (read-only outbound search queries)"
+      ],
+      "risks": [
+        "Untrusted web snippets can contain prompt injection; isolate from write-enabled internal tools"
+      ],
+      "safeTest": "Run one exact domain query and confirm the returned URLs and publication dates.",
+      "categories": [
+        "research-marketing"
+      ],
+      "scenarios": [
+        "competitor-research",
+        "seo-content-audit"
+      ],
+      "keywords": [
+        "Brave Search MCP",
+        "Claude Cowork Brave Search",
+        "web search MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "exa-mcp",
+      "name": "Exa Search MCP",
+      "summary": "Semantic web and company research MCP server for finding technical docs, competitor pages, and dated articles.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.exa.ai/reference/exa-mcp",
+      "homepage": "https://exa.ai/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Exa maintains an official MCP server documented for Claude and research workflows.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Exa API key for read-only web and document retrieval"
+      ],
+      "risks": [
+        "Broad multi-page crawls can return long extracts that consume session context quickly"
+      ],
+      "safeTest": "Search for three recent product announcements from one named competitor and verify each URL.",
+      "categories": [
+        "research-marketing"
+      ],
+      "scenarios": [
+        "competitor-research",
+        "job-search-prep"
+      ],
+      "keywords": [
+        "Exa MCP",
+        "Exa Search MCP Claude",
+        "semantic search MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "perplexity-mcp",
+      "name": "Perplexity MCP",
+      "summary": "Delegate cited web research queries from Claude Cowork to Perplexity's search API and cross-check every source.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.perplexity.ai/",
+      "homepage": "https://www.perplexity.ai/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Perplexity's Sonar API connects via MCP for cited web research alongside local file synthesis.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Perplexity API key (read-only search queries)"
+      ],
+      "risks": [
+        "Always open primary source URLs before putting third-party research claims into client decks"
+      ],
+      "safeTest": "Query one factual pricing or release question and verify the returned citations directly.",
+      "categories": [
+        "research-marketing"
+      ],
+      "scenarios": [
+        "competitor-research",
+        "seo-content-audit"
+      ],
+      "keywords": [
+        "Perplexity MCP",
+        "Claude Cowork Perplexity",
+        "research MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "puppeteer-mcp",
+      "name": "Puppeteer MCP",
+      "summary": "Automate headless Chromium page inspection, DOM extraction, and visual screenshot checks for QA and audits.",
+      "type": "mcp",
+      "sourceClass": "community",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Reference Puppeteer MCP server documented in the Model Context Protocol servers repository.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Local headless browser launch and outbound HTTP access to target URLs"
+      ],
+      "risks": [
+        "Do not point browser automation at authenticated admin sessions without strict isolation"
+      ],
+      "safeTest": "Open one public landing page, extract its H1 and meta description, and capture a viewport screenshot.",
+      "categories": [
+        "build-automate",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "seo-content-audit",
+        "competitor-research"
+      ],
+      "keywords": [
+        "Puppeteer MCP",
+        "Claude Puppeteer MCP",
+        "browser automation MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "filesystem-mcp",
+      "name": "Filesystem MCP",
+      "summary": "Expose strictly allowlisted local directories to MCP clients for controlled file inspection, search, and batch edits.",
+      "type": "mcp",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Official reference Filesystem MCP server published under the Model Context Protocol repository.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Explicitly allowlisted local directory paths only (never root or home directory)"
+      ],
+      "risks": [
+        "Granting write access to non-backed-up folders risks accidental overwrites or moves"
+      ],
+      "safeTest": "Allowlist a single staging folder with 3 copied files and run a read-only directory listing.",
+      "categories": [
+        "documents-files",
+        "build-automate"
+      ],
+      "scenarios": [
+        "excel-reconciliation",
+        "pdf-batch-extraction"
+      ],
+      "keywords": [
+        "Filesystem MCP",
+        "Claude Cowork filesystem MCP",
+        "local files MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "memory-mcp",
+      "name": "Knowledge Graph Memory MCP",
+      "summary": "Store and query structured entities, relations, and dated observations across sessions using a local knowledge graph.",
+      "type": "mcp",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Official reference Memory MCP server maintained in the Model Context Protocol servers repository.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read/write access to a local JSON knowledge graph file"
+      ],
+      "risks": [
+        "Unverified facts written into the graph can persist across future runs unless periodically pruned"
+      ],
+      "safeTest": "Store three dated project milestones in a test graph file and query them back in a new session.",
+      "categories": [
+        "work-planning",
+        "build-automate"
+      ],
+      "scenarios": [
+        "meeting-prep",
+        "product-launch-plan"
+      ],
+      "keywords": [
+        "Memory MCP",
+        "Knowledge Graph MCP",
+        "Claude Cowork memory MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "aws-mcp",
+      "name": "AWS MCP",
+      "summary": "Query AWS documentation, cost explorers, and read-only cloud resource inventories through AWS's official MCP servers.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://github.com/awslabs/mcp",
+      "homepage": "https://aws.amazon.com/",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "AWS Labs publishes official MCP servers for AWS docs, cost analysis, and infrastructure inspection.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Dedicated read-only IAM role scoped to non-production or billing view permissions"
+      ],
+      "risks": [
+        "Never attach AdministratorAccess credentials; cloud mutations can incur cost or downtime"
+      ],
+      "safeTest": "Use the AWS Documentation or read-only Cost Explorer MCP server to summarize last month's top 5 services.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "product-triage",
+        "revenue-ops-review"
+      ],
+      "keywords": [
+        "AWS MCP",
+        "AWS Labs MCP server",
+        "Claude AWS MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "docker-mcp",
+      "name": "Docker MCP",
+      "summary": "Inspect local Docker containers, compose logs, and image statuses to diagnose development and sandbox issues.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+      "homepage": "https://www.docker.com/",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Docker publishes an official MCP Catalog and Toolkit for container inspection and safe tool isolation.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Local Docker Desktop socket access (start with read-only inspect and logs)"
+      ],
+      "risks": [
+        "Container lifecycle commands can stop services or prune volumes if approved without review"
+      ],
+      "safeTest": "List running local containers and read the last 30 log lines of one development service.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Docker MCP",
+        "Docker MCP Toolkit",
+        "Claude Docker MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "kubernetes-mcp",
+      "name": "Kubernetes MCP",
+      "summary": "Inspect Kubernetes pods, events, and deployment rollouts in read-only mode for incident triage and ops briefs.",
+      "type": "mcp",
+      "sourceClass": "community",
+      "sourceUrl": "https://kubernetes.io/docs/home/",
+      "homepage": "https://kubernetes.io/",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Used with strictly read-only kubeconfig RBAC contexts for cluster diagnostics and incident summaries.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read-only RBAC kubeconfig scoped to a staging namespace"
+      ],
+      "risks": [
+        "Never expose cluster-admin kubeconfig contexts; pod deletes or apply commands affect live workloads"
+      ],
+      "safeTest": "List unhealthy pods and recent events in a single staging namespace without running mutations.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Kubernetes MCP",
+        "K8s MCP Claude",
+        "kubectl MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "mongodb-mcp",
+      "name": "MongoDB MCP",
+      "summary": "Inspect MongoDB collections, indexes, and read-only aggregation pipelines for product and operational audits.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://www.mongodb.com/docs/mcp-server/",
+      "homepage": "https://www.mongodb.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "MongoDB publishes an official MCP server supporting read-only mode for Atlas and self-hosted clusters.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read-only MongoDB user scoped to a staging or analytics replica database"
+      ],
+      "risks": [
+        "Unindexed collection scans on large production clusters can degrade live latency"
+      ],
+      "safeTest": "Enable read-only mode and inspect the schema and document count of one staging collection.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "revenue-ops-review",
+        "product-triage"
+      ],
+      "keywords": [
+        "MongoDB MCP",
+        "MongoDB MCP server Claude",
+        "NoSQL MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "redis-mcp",
+      "name": "Redis MCP",
+      "summary": "Inspect Redis key patterns, TTLs, and cache health metrics in staging environments without risking live flushes.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://github.com/redis/mcp-redis",
+      "homepage": "https://redis.io/",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Redis maintains an official MCP server repository for inspecting Redis instances and vector indexes.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "ACL-restricted read-only Redis user on a non-production instance"
+      ],
+      "risks": [
+        "Commands like KEYS * or FLUSHDB can block or wipe production caches if ACLs are not locked down"
+      ],
+      "safeTest": "Run INFO memory and SCAN with a small count on a staging Redis instance.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Redis MCP",
+        "Redis official MCP server",
+        "Claude Redis MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "twilio-mcp",
+      "name": "Twilio MCP",
+      "summary": "Inspect Twilio messaging logs, delivery errors, and webhook diagnostics\u2014keeping outbound SMS/calls strictly gated.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://www.twilio.com/docs",
+      "homepage": "https://www.twilio.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Twilio APIs integrate cleanly via MCP for read-first delivery troubleshooting and status audits.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Scoped Twilio test credentials or read-only log inspection permissions"
+      ],
+      "risks": [
+        "Outbound SMS or voice triggers incur carrier charges and message real users immediately"
+      ],
+      "safeTest": "Query the last 10 failed delivery logs in a Twilio test account without sending any message.",
+      "categories": [
+        "communication",
+        "build-automate"
+      ],
+      "scenarios": [
+        "customer-support-triage"
+      ],
+      "keywords": [
+        "Twilio MCP",
+        "Claude Cowork Twilio",
+        "SMS logs MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "resend-mcp",
+      "name": "Resend MCP",
+      "summary": "Draft transactional email templates and inspect delivery/bounce status while keeping actual sends behind explicit approval.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://resend.com/docs/knowledge-base/mcp-server",
+      "homepage": "https://resend.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Resend publishes an official MCP server guide for email workflows with explicit sender verification.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Resend API key tested against your own verified internal email address first"
+      ],
+      "risks": [
+        "Mistyped recipient lists or unreviewed broadcasts can send external emails immediately"
+      ],
+      "safeTest": "Send one test draft only to your own verified inbox and verify subject, links, and formatting.",
+      "categories": [
+        "communication",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "email-drafts",
+        "content-campaign"
+      ],
+      "keywords": [
+        "Resend MCP",
+        "Claude Cowork Resend",
+        "email MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "posthog-mcp",
+      "name": "PostHog MCP",
+      "summary": "Query PostHog funnels, feature flags, and retention cohorts to build weekly product and growth briefs.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://posthog.com/docs/model-context-protocol",
+      "homepage": "https://posthog.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "PostHog publishes an official MCP server for querying insights, errors, and experiments from Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Scoped PostHog personal API key (start with read-only insights and feature-flag view)"
+      ],
+      "risks": [
+        "Toggling live feature flags without approval can alter production user experiences instantly"
+      ],
+      "safeTest": "Read one existing 28-day activation funnel insight and verify the conversion percentages.",
+      "categories": [
+        "research-marketing",
+        "business-operations"
+      ],
+      "scenarios": [
+        "seo-content-audit",
+        "product-launch-plan"
+      ],
+      "keywords": [
+        "PostHog MCP",
+        "Claude Cowork PostHog",
+        "product analytics MCP"
       ],
       "publicationStatus": "published"
     }
