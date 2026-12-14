@@ -1,6 +1,6 @@
 ---
-title: "Connect Google Workspace to Claude Cowork"
-description: "Connect Gmail, Google Calendar, and Google Drive to Claude Cowork, then verify access with low-risk read tests and controlled draft or file actions."
+title: "Claude Cowork Google Workspace Connector: Gmail, Drive & Calendar"
+description: "Step-by-step guide to connect Gmail, Google Drive, and Google Calendar to Claude Cowork, test read-only access, and safely approve drafts or file edits."
 keywords:
   - "Claude Cowork Google Workspace connector"
   - "Claude Cowork Google Drive connector"

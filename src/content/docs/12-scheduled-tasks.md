@@ -1,6 +1,10 @@
 ---
-title: "Claude Cowork Scheduled Tasks and Recurring Workflows"
-description: "Set up a recurring Cowork task, test it with known inputs, and troubleshoot missed runs, source access, and time zones."
+title: "Claude Cowork Scheduled Tasks: Automate Recurring Workflows"
+description: "Learn how to create, test, and troubleshoot Claude Cowork scheduled tasks for recurring reports, with time zone, connector, and cloud vs. desktop checks."
+keywords:
+  - "Claude Cowork scheduled tasks"
+  - "Claude Cowork recurring tasks"
+  - "schedule tasks in Claude Cowork"
 slug: "scheduled-tasks"
 order: 12
 answer: "Run a workflow once and verify its output before scheduling it. Record the date window, time zone, failure behavior, and approval steps; then check the first scheduled run."

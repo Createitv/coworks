@@ -6,9 +6,9 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { DelayedAdSlot } from "@/components/ads/DelayedAdSlot";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
 
-const siteTitle = "How to Open Claude Cowork | Setup and Examples";
+const siteTitle = "Claude Cowork Guide: Setup, Pricing, Plugins & Workflows (2026)";
 const siteDescription =
-  "Open Claude Cowork, find it when the tab is missing, and connect local files in Claude Desktop. Try a receipt-to-spreadsheet exercise with sample data.";
+  "Independent guide to Claude Cowork: setup on desktop or web, pricing and plans, plugins & MCP connectors, and reproducible workflows with sample files.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteURL),
@@ -87,11 +87,6 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3775964724446697"
-          crossOrigin="anonymous"
-        />
         <OrganizationJsonLd
           name="Coworks.dev"
           url={siteURL}

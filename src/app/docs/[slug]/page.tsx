@@ -24,7 +24,56 @@ import {
 import { getDocBySlug, getAllDocs, getDocSlugs } from "@/lib/markdown";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileSidebar } from "./mobile-sidebar";
-import { BreadcrumbJsonLd, ArticleJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, ArticleJsonLd, FAQJsonLd } from "@/components/seo/JsonLd";
+
+const docFaqMap: Record<string, { question: string; answer: string }[]> = {
+  "plans-and-pricing": [
+    {
+      question: "Is Claude Cowork free?",
+      answer:
+        "No. Anthropic lists Claude Cowork for eligible paid Claude plans (Pro, Max, Team, and Enterprise), while Claude Free covers standard chat and tools. Availability also depends on device and workspace settings.",
+    },
+    {
+      question: "Which Claude plan do I need for Cowork?",
+      answer:
+        "Start by checking whether your tasks need cloud web access, local folder access in Claude Desktop, or organization connectors. Compare Pro, Max, Team, and Enterprise entitlements on Anthropic's official pricing page before subscribing.",
+    },
+    {
+      question: "Is Coworks.dev affiliated with Anthropic or paid?",
+      answer:
+        "Coworks.dev is an independent, free public guide and resource hub. Subscribing to Claude itself is handled separately by Anthropic.",
+    },
+  ],
+  setup: [
+    {
+      question: "How do I open Claude Cowork?",
+      answer:
+        "Sign in to Claude with an eligible paid plan and start a Cowork task from the task selector or unified chat box. Install and open Claude Desktop if your workflow needs access to local folders or computer use.",
+    },
+    {
+      question: "Why is the Claude Cowork tab missing?",
+      answer:
+        "You may be on the unified Claude interface where Cowork runs directly inside a normal conversation, signed into an account without an eligible paid plan, using an outdated Claude Desktop version, or in a work workspace where an admin has not enabled Cowork.",
+    },
+    {
+      question: "How do I connect local files to Claude Cowork?",
+      answer:
+        "Create a dedicated folder with copies of your source files, connect that folder from a Claude Desktop session, and approve the requested folder permissions before running a small test brief.",
+    },
+  ],
+  comparison: [
+    {
+      question: "How does Claude Cowork compare to ChatGPT, Copilot, and Gemini?",
+      answer:
+        "Claude Cowork focuses on multi-step deliverables across local desktop folders and MCP-connected apps with explicit approval checkpoints. Microsoft 365 Copilot is strongest inside native Microsoft 365 files, Gemini fits Google Workspace, and ChatGPT fits general web and uploaded-file workflows.",
+    },
+    {
+      question: "How can I benchmark Claude Cowork against alternatives?",
+      answer:
+        "Run the same sample receipt-audit inputs and prompt across each tool, then score unique rows, duplicate detection, missing-value handling, source preservation, and manual cleanup time.",
+    },
+  ],
+};
 
 
 interface PageProps {
@@ -113,6 +162,8 @@ export default async function DocPage({ params }: PageProps) {
     { name: doc.title, url: `${siteURL}/docs/${slug}` },
   ];
 
+  const faqItems = docFaqMap[slug];
+
   return (
     <>
       <BreadcrumbJsonLd items={breadcrumbItems} />
@@ -120,9 +171,11 @@ export default async function DocPage({ params }: PageProps) {
         title={doc.title}
         description={doc.description}
         citations={review?.sources.map(({ url }) => url)}
+        dateModified={review?.checkedOn}
         image={illustration ? `${siteURL}${illustration.url}` : undefined}
         url={`${siteURL}/docs/${slug}`}
       />
+      {faqItems && <FAQJsonLd items={faqItems} />}
       <div className="min-h-screen bg-[#f7f7f0] text-[#0f0f0f] dark:bg-[#050505] dark:text-white">
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-black/10 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-black/60">
@@ -211,7 +264,7 @@ export default async function DocPage({ params }: PageProps) {
                   </ul>
                 </div>
               )}
-              <p className="mt-2 text-sm"><a href={`/knowledge/${slug}.md`} className="underline underline-offset-4">Read this guide as Markdown</a></p>
+              <p className="mt-2 text-sm"><a href={`/knowledge/${slug}.md`} rel="nofollow" className="underline underline-offset-4">Read this guide as Markdown</a></p>
             </section>
             <DocIllustration slug={slug} />
 

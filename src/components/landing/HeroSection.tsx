@@ -6,12 +6,12 @@ export function HeroSection() {
   return (
     <section id="overview" aria-labelledby="home-title" className="grid items-center gap-7 rounded-[2rem] border border-black/10 bg-[#fffaf0] p-5 sm:p-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10 lg:p-10 dark:border-white/10 dark:bg-[#17110b]">
       <div>
-        <p className="text-sm font-medium text-[#7d4a30] dark:text-[#e6b98b]">The independent Cowork guide</p>
-        <h1 id="home-title" className="mt-3 max-w-[15ch] text-[clamp(2.25rem,5.7vw,4rem)] font-semibold leading-[1.07] tracking-[-0.04em]">
-          How to open and use Claude Cowork
+        <p className="text-sm font-medium text-[#7d4a30] dark:text-[#e6b98b]">The independent Claude Cowork guide</p>
+        <h1 id="home-title" className="mt-3 max-w-[16ch] text-[clamp(2.25rem,5.7vw,4rem)] font-semibold leading-[1.07] tracking-[-0.04em]">
+          Claude Cowork: Practical Guide, Setup &amp; Workflows
         </h1>
         <p className="mt-4 max-w-[53ch] text-base leading-relaxed text-black/75 sm:text-lg dark:text-white/75">
-          Start a task in Claude with an eligible plan. Use Claude Desktop when the task needs local files. Our guides show you how to set up a first workflow and check what comes back.
+          Learn what Claude Cowork does, check eligible plans and pricing, open Cowork on desktop or web, connect plugins and MCP tools, and test reproducible workflows with sample files.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link href="/docs/setup" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f7d793] px-5 py-2.5 font-semibold text-[#231c18] hover:bg-[#edc575] focus-visible:outline-2 focus-visible:outline-offset-4">

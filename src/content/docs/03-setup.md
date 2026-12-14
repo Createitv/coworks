@@ -1,9 +1,14 @@
 ---
-title: "How to Open Claude Cowork and Fix a Missing Tab"
-description: "Start a Claude Cowork task, check plan and platform access, and troubleshoot missing tabs and local file permissions."
+title: "How to Open Claude Cowork (2026): Login, Setup & Missing Tab Fix"
+description: "How to open Claude Cowork on web or Claude Desktop, fix a missing Cowork tab, verify your login and plan eligibility, and connect local folders safely."
+keywords:
+  - "open Claude Cowork"
+  - "how to open Claude Cowork"
+  - "Claude Cowork login"
+  - "Claude Cowork missing tab"
 slug: "setup"
 order: 3
-answer: "Open Claude with an eligible plan, start a Cowork task from the available task entry, and give it a small test brief. Use Claude Desktop when the job needs local files or computer use; check workspace permissions if access is missing."
+answer: "Sign in to Claude with an eligible paid plan and start a Cowork task from the task entry or unified chat box. Use Claude Desktop when the job needs local files or computer use, and check workspace permissions if the Cowork tab is missing."
 ---
 
 <h2 id="start">Open Cowork and start a task</h2>

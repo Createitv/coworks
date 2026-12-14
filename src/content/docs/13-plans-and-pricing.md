@@ -1,9 +1,14 @@
 ---
-title: "Claude Cowork Plans, Pricing, and Platform Access"
-description: "Check whether your Claude plan supports Cowork and whether your task needs web, mobile, or Claude Desktop."
+title: "Claude Cowork Pricing (2026): Is It Free? Pro, Max & Team Plans"
+description: "Is Claude Cowork free? Compare eligible Claude Pro, Max, Team, and Enterprise plans, desktop vs. web access, and workspace requirements before subscribing."
+keywords:
+  - "Claude Cowork pricing"
+  - "is Claude Cowork free"
+  - "Claude Cowork plans"
+  - "Claude Cowork subscription"
 slug: "plans-and-pricing"
 order: 13
-answer: "Coworks.dev is free to browse. Anthropic lists Cowork for eligible paid Claude plans; availability depends on device and workspace settings. Check the official pricing and availability links before subscribing."
+answer: "Claude Cowork is not included on Claude Free — Anthropic lists Cowork for eligible paid Claude plans (Pro, Max, Team, and Enterprise), depending on device and workspace settings. Coworks.dev itself is a free independent guide."
 ---
 
 Anthropic lists Cowork for eligible paid Claude plans. Claude Free has its own chat and tool features. Cowork access depends on your plan, device, and workspace settings. Pricing and platform references checked November 12, 2026. Check the [official pricing page](https://claude.com/pricing) for the current subscription cost in your region and the [availability guide](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) for your plan and device.

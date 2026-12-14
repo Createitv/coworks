@@ -1,6 +1,7 @@
-import { ArrowRight, BookOpen, CircleHelp, FolderOpen, Play, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, BookOpen, CircleHelp, FolderOpen, Play, Plug, Search, SlidersHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { FAQJsonLd } from "@/components/seo/JsonLd";
 
 const routes = [
   { title: "Find the missing Cowork tab", description: "Check the interface, plan and workspace settings.", href: "/docs/setup#missing-cowork", icon: CircleHelp },
@@ -22,9 +23,37 @@ const exercises = [
 ];
 
 const library = [
-  { title: "Written guides", description: "Setup, files, plugins, and troubleshooting", href: "/docs", icon: BookOpen },
+  { title: "Written guides", description: "Setup, pricing, files, and troubleshooting", href: "/docs", icon: BookOpen },
+  { title: "Plugins & MCP library", description: "Reviewed plugins, skills, and MCP connectors", href: "/library", icon: Plug },
   { title: "Video library", description: "Official and community walkthroughs", href: "/videos", icon: Play },
   { title: "Find a resource", description: "Search guides, templates, and videos", href: "/resources", icon: Search },
+];
+
+const featuredResources = [
+  { label: "Google Workspace connector", href: "/docs/google-workspace-connector" },
+  { label: "Microsoft 365 connector", href: "/docs/microsoft-365-connector" },
+  { label: "Google Analytics MCP", href: "/library/resources/google-analytics-mcp" },
+  { label: "HubSpot MCP", href: "/library/resources/hubspot-mcp" },
+  { label: "Productivity plugin", href: "/library/resources/productivity-plugin" },
+  { label: "Claude Cowork vs. ChatGPT & Copilot", href: "/docs/comparison" },
+];
+
+const homeFaqs = [
+  {
+    question: "Is Claude Cowork free?",
+    answer:
+      "Anthropic lists Claude Cowork for eligible paid Claude plans, depending on device and workspace settings. Coworks.dev itself is a free independent guide.",
+  },
+  {
+    question: "Do I need an account to read these guides?",
+    answer:
+      "No. Coworks.dev is an independent, public guide. Claude itself is operated separately by Anthropic.",
+  },
+  {
+    question: "Can I use Cowork without Claude Desktop?",
+    answer:
+      "Some cloud tasks work without Desktop where enabled. Use Claude Desktop for local file access and check the current platform guidance.",
+  },
 ];
 
 export function HomeGuide() {
@@ -68,7 +97,7 @@ export function HomeGuide() {
 
       <section id="cta" aria-labelledby="library-title" className="scroll-mt-24 rounded-2xl border border-[#c08b2d]/25 bg-[#f7d793]/20 px-5 py-6 sm:p-7 dark:bg-[#f7d793]/8">
         <h2 id="library-title" className="text-2xl font-semibold tracking-tight">Explore the library</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {library.map(({ title, description, href, icon: Icon }) => (
             <li key={href}>
               <Link href={href} className="group block rounded-xl py-2 focus-visible:outline-2 focus-visible:outline-offset-4">
@@ -79,11 +108,28 @@ export function HomeGuide() {
             </li>
           ))}
         </ul>
+        <div className="mt-5 border-t border-current/15 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-65">Popular connectors &amp; guides</p>
+          <ul className="mt-2.5 flex flex-wrap gap-2 text-sm">
+            {featuredResources.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href} className="inline-block rounded-full border border-current/20 px-3 py-1 hover:border-current/50 hover:underline underline-offset-4">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24">
+        <FAQJsonLd items={homeFaqs} />
         <h2 id="faq-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Common Cowork questions</h2>
-        <dl className="mt-4 grid gap-5 sm:grid-cols-2">
+        <dl className="mt-4 grid gap-5 sm:grid-cols-3">
+          <div className="border-t border-current/15 pt-3">
+            <dt className="font-semibold">Is Claude Cowork free?</dt>
+            <dd className="mt-2 max-w-[55ch] text-sm leading-relaxed opacity-75">Anthropic lists Cowork for eligible paid Claude plans. See the <Link href="/docs/plans-and-pricing" className="underline underline-offset-4">plans and pricing breakdown</Link> before subscribing.</dd>
+          </div>
           <div className="border-t border-current/15 pt-3">
             <dt className="font-semibold">Do I need an account to read these guides?</dt>
             <dd className="mt-2 max-w-[55ch] text-sm leading-relaxed opacity-75">No. Coworks.dev is an independent, public guide. Claude itself is operated separately by Anthropic.</dd>
