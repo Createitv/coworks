@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { DelayedAdSlot } from "@/components/ads/DelayedAdSlot";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
 
 const siteTitle = "Claude Cowork Guide: Setup, Pricing, Plugins & Workflows (2026)";
@@ -101,7 +100,6 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         {children}
-        <DelayedAdSlot />
         <GoogleAnalytics gaId={gaId} />
         <Analytics />
       </body>
