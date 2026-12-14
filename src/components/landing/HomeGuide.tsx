@@ -231,7 +231,7 @@ const plans = [
 const directoryCards = [
   { title: "53 Written Guides", description: "Setup, pricing, comparisons, Excel, PDF, slides & security", href: "/docs", icon: BookOpen },
   { title: "70 Plugins & MCPs", description: "Reviewed compatibility, permissions, risks & safe tests", href: "/library", icon: Plug },
-  { title: "24 Video Walkthroughs", description: "Curated official and community tutorials", href: "/videos", icon: Play },
+  { title: "28 Video Walkthroughs", description: "Curated official and community tutorials", href: "/videos", icon: Play },
   { title: "Search All Resources", description: "Filter guides, templates, MCPs, scenarios & videos", href: "/resources", icon: Search },
 ];
 

@@ -22,6 +22,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { getDocBySlug, getAllDocs, getDocSlugs } from "@/lib/markdown";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileSidebar } from "./mobile-sidebar";
 import { BreadcrumbJsonLd, ArticleJsonLd, FAQJsonLd } from "@/components/seo/JsonLd";
@@ -240,35 +241,41 @@ export default async function DocPage({ params }: PageProps) {
         url={`${siteURL}/docs/${slug}`}
       />
       {faqItems && <FAQJsonLd items={faqItems} />}
-      <div className="min-h-screen bg-[#f7f7f0] text-[#0f0f0f] dark:bg-[#050505] dark:text-white">
+      <div className="min-h-screen bg-[#faf9f5] text-[#141413] dark:bg-[#141413] dark:text-[#faf9f5]">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-black/10 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-black/60">
+      <header className="sticky top-0 z-30 border-b border-[#e8e6dc] bg-[#faf9f5]/92 backdrop-blur-md dark:border-white/10 dark:bg-[#141413]/90">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <MobileSidebar docs={allDocs} currentSlug={slug} />
             <Link href="/" className="flex items-center gap-3">
-              <Image
-                src={siteBrand.path}
-                alt=""
-                width={36}
-                height={36}
-                className="h-9 w-9 rounded-lg border border-black/10 object-cover dark:border-white/20"
-              />
+              <BrandMark className="h-9 w-9 shrink-0" />
               <div className="hidden sm:block">
-                <p className="text-base font-semibold">Claude Cowork</p>
-                <p className="text-xs uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+                <p className="font-serif text-base font-semibold">Coworks.dev</p>
+                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#141413]/55 dark:text-[#faf9f5]/55">
                   Documentation
                 </p>
               </div>
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Link
               href="/docs"
-              className="hidden items-center gap-1 text-sm text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white sm:flex"
+              className="hidden items-center gap-1 text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] sm:flex"
             >
               All Docs <ExternalLink className="h-3 w-3" />
+            </Link>
+            <Link
+              href="/library"
+              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] sm:inline"
+            >
+              Library
+            </Link>
+            <Link
+              href="/videos"
+              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] sm:inline"
+            >
+              Videos
             </Link>
             <ThemeToggle />
           </div>
@@ -277,58 +284,56 @@ export default async function DocPage({ params }: PageProps) {
 
       <div className="mx-auto max-w-7xl lg:flex">
         {/* Sidebar */}
-        <aside className="hidden w-72 shrink-0 border-r border-black/10 bg-white/90 dark:border-white/10 dark:bg-[#0a0a0a]/90 lg:block">
-          <nav className="sticky top-16 space-y-1 p-4">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-black/50 dark:text-white/50">
-              Claude Cowork Guide
+        <aside className="hidden w-72 shrink-0 border-r border-[#e8e6dc] bg-white/75 dark:border-white/10 dark:bg-[#191816] lg:block">
+          <nav className="sticky top-16 max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto p-4">
+            <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#141413]/50 dark:text-[#faf9f5]/50">
+              Claude Cowork Guides ({allDocs.length})
             </p>
             {allDocs.map((docItem) => (
               <Link
                 key={docItem.slug}
                 href={`/docs/${docItem.slug}`}
-                className={`flex w-full flex-col items-start rounded-xl px-3 py-2.5 text-left transition ${
+                className={`flex w-full flex-col items-start rounded-xl px-3 py-2 text-left transition ${
                   slug === docItem.slug
-                    ? "bg-gradient-to-r from-[#f7d793]/30 to-[#c08b2d]/20 text-[#8a6420] dark:from-[#f7d793]/20 dark:to-[#c08b2d]/10 dark:text-[#f7d793]"
-                    : "text-black/70 hover:bg-black/5 dark:text-white/70 dark:hover:bg-white/5"
+                    ? "bg-[#d97757]/12 text-[#a84927] dark:bg-[#d97757]/18 dark:text-[#f0a58b]"
+                    : "text-[#141413]/75 hover:bg-[#e8e6dc]/50 dark:text-[#faf9f5]/75 dark:hover:bg-white/5"
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  {iconMap[docItem.slug] || <BookOpen className="h-4 w-4" />}
-                  <span className="text-sm font-medium">{docItem.title}</span>
+                <div className="flex items-center gap-2.5">
+                  {iconMap[docItem.slug] || <BookOpen className="h-4 w-4 shrink-0" />}
+                  <span className="text-sm font-medium leading-snug">{docItem.title}</span>
                 </div>
-                <span className="ml-7 text-xs opacity-60">Article {docItem.order}</span>
               </Link>
             ))}
           </nav>
         </aside>
 
         {/* Main Content */}
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-12 lg:py-12">
+        <main className="min-w-0 flex-1 px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
           <div className="mx-auto max-w-3xl">
             <div className="mb-8">
-              <p className="mb-2 text-sm font-medium text-[#c08b2d]">Article {doc.order}</p>
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#f7d793] to-[#c08b2d] text-black">
-                  {iconMap[slug] || <BookOpen className="h-4 w-4" />}
-                </div>
-                <h1 className="text-3xl font-semibold">{doc.title}</h1>
-              </div>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#c15f3c] dark:text-[#d97757]">
+                Guide {doc.order} of {allDocs.length}
+              </p>
+              <h1 className="font-serif text-3xl font-medium tracking-tight text-[#141413] sm:text-4xl dark:text-[#faf9f5]">
+                {doc.title}
+              </h1>
             </div>
 
-            <section className="mb-5 border-l-4 border-[#c08b2d] pl-4" aria-labelledby="quick-answer">
-              <h2 id="quick-answer" className="font-semibold">Quick answer</h2>
-              <p className="mt-1 leading-relaxed">{doc.answer}</p>
+            <section className="mb-8 rounded-2xl border border-[#e8e6dc] border-l-4 border-l-[#d97757] bg-white p-5 shadow-2xs dark:border-white/10 dark:border-l-[#d97757] dark:bg-[#1c1b19]" aria-labelledby="quick-answer">
+              <h2 id="quick-answer" className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c15f3c] dark:text-[#d97757]">Quick answer</h2>
+              <p className="mt-2 text-base leading-relaxed text-[#141413]/85 dark:text-[#faf9f5]/85">{doc.answer}</p>
               {review && (
-                <div className="mt-3 text-sm">
+                <div className="mt-4 border-t border-[#e8e6dc] pt-3 text-xs text-[#141413]/65 dark:border-white/10 dark:text-[#faf9f5]/65">
                   <p>Official sources checked: <time dateTime={review.checkedOn}>{review.checkedOn}</time></p>
                   <ul className="mt-1 space-y-1">
                     {review.sources.map(({ label, url }) => (
-                      <li key={url}><a href={url} className="underline underline-offset-4">{label}</a></li>
+                      <li key={url}><a href={url} className="underline underline-offset-4 hover:text-[#c15f3c] dark:hover:text-[#d97757]">{label}</a></li>
                     ))}
                   </ul>
                 </div>
               )}
-              <p className="mt-2 text-sm"><a href={`/knowledge/${slug}.md`} rel="nofollow" className="underline underline-offset-4">Read this guide as Markdown</a></p>
+              <p className="mt-3 text-xs"><a href={`/knowledge/${slug}.md`} rel="nofollow" className="text-[#141413]/60 underline underline-offset-4 hover:text-[#c15f3c] dark:text-[#faf9f5]/60 dark:hover:text-[#d97757]">Read this guide as Markdown</a></p>
             </section>
             <DocIllustration slug={slug} />
 

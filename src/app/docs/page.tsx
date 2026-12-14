@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { docSections } from "@/lib/doc-navigation";
 import { getAllDocs } from "@/lib/markdown";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { DocsThemeToggle } from "./docs-theme-toggle";
 
 
@@ -70,35 +71,29 @@ export default function DocsIndexPage() {
   const allDocs = getAllDocs();
 
   return (
-    <div className="min-h-screen bg-[#f7f7f0] text-[#0f0f0f] dark:bg-[#050505] dark:text-white">
+    <div className="min-h-screen bg-[#faf9f5] text-[#141413] dark:bg-[#141413] dark:text-[#faf9f5]">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-black/10 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-black/60">
+      <header className="sticky top-0 z-30 border-b border-[#e8e6dc] bg-[#faf9f5]/92 backdrop-blur-md dark:border-white/10 dark:bg-[#141413]/90">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3">
-            <Image
-              src={siteBrand.path}
-              alt=""
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-lg border border-black/10 object-cover dark:border-white/20"
-            />
+            <BrandMark className="h-9 w-9 shrink-0" />
             <div className="hidden sm:block">
-              <p className="text-base font-semibold">Claude Cowork</p>
-              <p className="text-xs uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+              <p className="font-serif text-base font-semibold">Coworks.dev</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#141413]/55 dark:text-[#faf9f5]/55">
                 Documentation
               </p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="hidden items-center gap-1 text-sm text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white sm:flex"
+              className="hidden items-center gap-1 text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] sm:flex"
             >
-              Back to Home <ExternalLink className="h-3 w-3" />
+              Home <ExternalLink className="h-3 w-3" />
             </Link>
-            <Link href="/resources" className="text-sm font-semibold underline underline-offset-4">Resources</Link>
-            <Link href="/videos" className="text-sm font-semibold underline underline-offset-4">Videos</Link>
+            <Link href="/library" className="text-sm font-medium text-[#141413]/75 hover:text-[#141413] dark:text-[#faf9f5]/75 dark:hover:text-[#faf9f5]">Library</Link>
+            <Link href="/videos" className="text-sm font-medium text-[#141413]/75 hover:text-[#141413] dark:text-[#faf9f5]/75 dark:hover:text-[#faf9f5]">Videos</Link>
             <DocsThemeToggle />
           </div>
         </div>
@@ -108,12 +103,12 @@ export default function DocsIndexPage() {
       <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Hero Section */}
         <div className="mb-12 text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-[#f7d793] to-[#c08b2d]">
-            <BookOpen className="h-8 w-8 text-black" />
+          <div className="mx-auto mb-5 flex justify-center">
+            <BrandMark className="h-14 w-14 shadow-xs" />
           </div>
-          <h1 className="mb-4 text-4xl font-bold">Claude Cowork Documentation and Guides</h1>
-          <p className="mx-auto max-w-2xl text-lg text-black/70 dark:text-white/70">
-            Find the steps to open Cowork, fix a missing tab, connect a local folder, or try a workflow with sample data.
+          <h1 className="mb-4 font-serif text-4xl font-medium tracking-tight">Claude Cowork Documentation and Guides</h1>
+          <p className="mx-auto max-w-2xl text-lg text-[#141413]/70 dark:text-[#faf9f5]/70">
+            53 practical, ad-free guides covering setup, pricing, Excel &amp; PDF workflows, 70 reviewed MCP connectors, and verifiable sample exercises.
           </p>
         </div>
 

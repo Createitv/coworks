@@ -710,6 +710,134 @@ export const videoGuides: readonly VideoGuide[] = [
       }
     ]
   },
+  {
+    "slug": "claude-code-vs-cowork-2026-setup",
+    "title": "Claude Code vs. Cowork: Dual-Stack Setup with Skills & Plugins",
+    "id": "k2ZOFBu3MJk",
+    "originalTitle": "Claude Code vs Cowork: The 2026 Setup Nobody Explains (17 Skills + 11 Plugins)",
+    "publisher": "Noor Mohammad",
+    "published": "2026-04-20T09:00:00-07:00",
+    "duration": 960,
+    "kind": "community",
+    "section": "compare",
+    "description": "Noor Mohammad breaks down when to use Claude Code vs. Claude Cowork, how skills and plugins bridge both tools, and how to structure shared workspace context.",
+    "takeaways": [
+      "Separate software engineering (git diffs and automated tests in Claude Code) from human-reviewed office deliverables in Claude Cowork.",
+      "Keep shared workspace context lean (under 100 lines) so skills and plugins stay predictable across sessions.",
+      "Install only the plugins and skills you have verified on a small test folder before rolling them out to real work."
+    ],
+    "exercise": "Pick one recurring task you do this week and classify it by verification loop: run it in Cowork if you check a spreadsheet or brief, or in Claude Code if you check git diffs and tests.",
+    "docs": [
+      {
+        "label": "Claude Cowork vs. Claude Code",
+        "href": "/docs/cowork-vs-claude-code"
+      },
+      {
+        "label": "Build a custom plugin & skill",
+        "href": "/docs/build-custom-plugin"
+      },
+      {
+        "label": "Claude Cowork memory & CLAUDE.md",
+        "href": "/docs/claude-cowork-memory"
+      }
+    ]
+  },
+  {
+    "slug": "claude-cowork-full-workflow-automation-2026",
+    "title": "Full Workflow Automation Guide for Claude Cowork (2026)",
+    "id": "SNo_recKZyY",
+    "originalTitle": "How to Use Claude Cowork – Full Workflow Automation Guide 2026",
+    "publisher": "AI Master",
+    "published": "2026-04-16T04:37:14-07:00",
+    "duration": 971,
+    "kind": "community",
+    "section": "workflows",
+    "description": "AI Master walks through staged local folders, meeting transcripts, research-to-report pipelines, and scheduled recurring workflows in Claude Cowork.",
+    "takeaways": [
+      "Stage only the files needed for the current task in a clean subfolder to keep accuracy high and token burn low.",
+      "Run any recurring report manually at least once and verify every source citation before scheduling it.",
+      "Use Make, n8n, or Zapier for high-volume deterministic triggers and reserve Cowork for judgment-heavy document synthesis."
+    ],
+    "exercise": "Take three meeting transcripts in a staging folder, run a 5-part delegation brief for decisions and owners, and verify every cited speaker before saving it as a recurring template.",
+    "docs": [
+      {
+        "label": "Prompt engineering (delegation briefs)",
+        "href": "/docs/prompt-engineering"
+      },
+      {
+        "label": "Cowork vs. Make, n8n & Zapier",
+        "href": "/docs/cowork-vs-automation-tools"
+      },
+      {
+        "label": "Scheduled tasks guide",
+        "href": "/docs/scheduled-tasks"
+      }
+    ]
+  },
+  {
+    "slug": "claude-cowork-desktop-excel-slides-mcp",
+    "title": "Master Claude Cowork: Excel, PowerPoint, Schedules & MCP Connectors",
+    "id": "Dj_YurERlpY",
+    "originalTitle": "How to Use Claude Cowork Better Than 99% of People (2026)",
+    "publisher": "Thetips4you",
+    "published": "2026-03-25T01:00:25-07:00",
+    "duration": 947,
+    "kind": "community",
+    "section": "integrations",
+    "description": "A hands-on desktop walkthrough covering local folder setup, Excel and PowerPoint outputs, scheduled commands, and MCP connectors for Google, Slack, and Notion.",
+    "takeaways": [
+      "Always require live Excel formulas (SUMIFS/COUNTIF) and a reconciliation Checks tab instead of hardcoded totals.",
+      "Approve a slide-by-slide outline with exact numbers before asking Cowork to generate a PowerPoint (.pptx) file.",
+      "Follow the 3-connector rule: keep only 2–3 active MCP servers per workflow and test read-only queries first."
+    ],
+    "exercise": "Connect a single staging folder plus one read-only MCP connector (such as Notion or Google Drive), generate a 3-tab Excel summary, and verify every formula updates when you edit a raw row.",
+    "docs": [
+      {
+        "label": "Excel & spreadsheets (formula-first)",
+        "href": "/docs/excel-and-spreadsheets"
+      },
+      {
+        "label": "PowerPoint & slides (outline-first)",
+        "href": "/docs/powerpoint-and-presentations"
+      },
+      {
+        "label": "MCP servers guide",
+        "href": "/docs/mcp-servers-guide"
+      }
+    ]
+  },
+  {
+    "slug": "claude-cowork-tutorial-for-beginners-kevin-stratvert",
+    "title": "Claude Cowork Tutorial for Beginners: Folders, Office Docs & Browser",
+    "id": "1oYDEa5Edho",
+    "originalTitle": "Claude Cowork Tutorial for Beginners",
+    "publisher": "Kevin Stratvert",
+    "published": "2026-04-02T09:00:00-07:00",
+    "duration": 920,
+    "kind": "community",
+    "section": "setup",
+    "description": "Kevin Stratvert demonstrates desktop folder configuration, Word and Excel document generation, browser automation, and custom repeatable skills in Claude Cowork.",
+    "takeaways": [
+      "Copy sample files into a plain local folder outside cloud sync before connecting Claude Desktop.",
+      "Review Cowork's proposed plan before allowing edits, browser actions, or file reorganizations.",
+      "Turn repeated manual workflows into reusable Markdown instructions once you have verified the edge cases."
+    ],
+    "exercise": "Create a test folder with 3 sample documents, ask Cowork to organize them and draft a summary sheet, and verify every filename and row against the originals.",
+    "docs": [
+      {
+        "label": "Download & platforms (Mac & Windows)",
+        "href": "/docs/download-and-platforms"
+      },
+      {
+        "label": "Computer use & browser controls",
+        "href": "/docs/claude-cowork-computer-use"
+      },
+      {
+        "label": "How to open Claude Cowork",
+        "href": "/docs/setup"
+      }
+    ]
+  },
 ];
 
 export const videoPath = (video: VideoGuide) => `/videos/${video.slug}`;

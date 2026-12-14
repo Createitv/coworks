@@ -15,7 +15,7 @@ const guideLinks = [
 const resourceLinks = [
   { label: "70 Plugins & MCPs", href: "/library" },
   { label: "53 Written Guides", href: "/docs" },
-  { label: "24 Video Walkthroughs", href: "/videos" },
+  { label: "28 Video Walkthroughs", href: "/videos" },
   { label: "Prompt Templates", href: "/docs/templates" },
   { label: "AI Access (/llms.txt)", href: "/ai-guide" },
   { label: "GitHub Templates", href: "https://github.com/Createitv/awesome-claude-cowork" },
