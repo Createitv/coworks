@@ -97,6 +97,7 @@ export default function RootLayout({
           url={siteURL}
           logo={`${siteURL}${siteBrand.path}`}
           description={siteDescription}
+          sameAs={["https://github.com/Createitv/awesome-claude-cowork"]}
         />
         <WebsiteJsonLd
           name="Coworks.dev"
