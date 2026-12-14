@@ -1,17 +1,9 @@
 import { siteBrand, siteURL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import { Lora } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
-
-const lora = Lora({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-serif-display",
-  display: "swap",
-});
 
 const siteTitle = "Claude Cowork Guide: Setup, Pricing, Plugins & Workflows (2026)";
 const siteDescription =
@@ -91,8 +83,14 @@ export default function RootLayout({
   `;
 
   return (
-    <html lang="en" className={`dark ${lora.variable}`} suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <OrganizationJsonLd
           name="Coworks.dev"

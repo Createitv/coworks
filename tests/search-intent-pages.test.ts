@@ -19,6 +19,14 @@ const expectedIntentPages = [
   "excel-and-spreadsheets",
   "pdf-workflows",
   "mcp-servers-guide",
+  "prompt-engineering",
+  "sandbox-troubleshooting",
+  "customize-panel",
+  "for-freelancers-and-solopreneurs",
+  "for-job-search",
+  "for-finance-and-legal",
+  "for-marketing-and-seo",
+  "best-ai-coworkers-2026",
 ] as const;
 
 test("publishes each priority search intent as a discoverable guide", () => {

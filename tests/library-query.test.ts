@@ -18,7 +18,9 @@ test("filters by compatibility, type, source, and category", () => {
 
 test("combines filters and returns an empty array when nothing matches", () => {
   const matches = filterLibraryResources(resources, { compatibility: "claude-code", type: "skill", sourceClass: "anthropic" });
-  assert.deepEqual(matches.map((item) => item.slug), ["frontend-design-skill"]);
+  assert.ok(matches.length > 0);
+  assert.ok(matches.some((item) => item.slug === "frontend-design-skill"));
+  assert.ok(matches.every((item) => item.compatibility.includes("claude-code") && item.type === "skill" && item.sourceClass === "anthropic"));
   assert.deepEqual(filterLibraryResources(resources, { search: "does-not-exist" }), []);
 });
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:00:00Z",
+  "generatedAt": "2026-12-14T15:35:00Z",
   "categories": [
     {
       "slug": "work-planning",
@@ -17,7 +17,8 @@
             "microsoft-365",
             "enterprise-search-plugin",
             "notion-mcp",
-            "asana-mcp"
+            "asana-mcp",
+            "confluence-mcp"
           ]
         },
         {
@@ -31,7 +32,11 @@
             "google-analytics-mcp",
             "linear-mcp",
             "jira-mcp",
-            "asana-mcp"
+            "asana-mcp",
+            "gitlab-mcp",
+            "sentry-mcp",
+            "datadog-mcp",
+            "zendesk-mcp"
           ]
         }
       ]
@@ -51,7 +56,8 @@
             "design-plugin",
             "legal-plugin",
             "notion-mcp",
-            "airtable-mcp"
+            "airtable-mcp",
+            "confluence-mcp"
           ]
         }
       ]
@@ -71,7 +77,10 @@
             "slack-plugin",
             "sales-plugin",
             "customer-support-plugin",
-            "salesforce-mcp"
+            "salesforce-mcp",
+            "zendesk-mcp",
+            "intercom-mcp",
+            "discord-mcp"
           ]
         }
       ]
@@ -89,7 +98,9 @@
             "firecrawl-mcp",
             "enterprise-search-plugin",
             "data-plugin",
-            "product-management-plugin"
+            "product-management-plugin",
+            "context7-mcp",
+            "bigquery-mcp"
           ]
         },
         {
@@ -102,7 +113,9 @@
             "google-analytics-mcp",
             "hubspot-mcp",
             "notion-mcp",
-            "figma-mcp"
+            "figma-mcp",
+            "shopify-mcp",
+            "intercom-mcp"
           ]
         }
       ]
@@ -124,7 +137,12 @@
             "stripe-mcp",
             "salesforce-mcp",
             "airtable-mcp",
-            "zapier-mcp"
+            "zapier-mcp",
+            "postgres-mcp",
+            "bigquery-mcp",
+            "snowflake-mcp",
+            "shopify-mcp",
+            "zendesk-mcp"
           ]
         }
       ]
@@ -147,7 +165,24 @@
             "jira-mcp",
             "figma-mcp",
             "supabase-mcp",
-            "zapier-mcp"
+            "zapier-mcp",
+            "skill-creator",
+            "code-review-plugin",
+            "security-guidance-skill",
+            "claude-md-management",
+            "mcp-server-dev",
+            "pr-review-toolkit",
+            "code-simplifier",
+            "feature-dev-plugin",
+            "context7-mcp",
+            "gitlab-mcp",
+            "postgres-mcp",
+            "firebase-mcp",
+            "terraform-mcp",
+            "sentry-mcp",
+            "datadog-mcp",
+            "cloudflare-mcp",
+            "vercel-mcp"
           ]
         }
       ]
@@ -374,6 +409,139 @@
       "review": [
         "Verify sandbox vs. production scope",
         "Confirm read-only queries before any CRM field edits"
+      ]
+    },
+    {
+      "slug": "seo-content-audit",
+      "name": "Audit and plan SEO content",
+      "summary": "Combine Search Console exports, GA4 traffic, and competitor sitemaps into a prioritized CTR and keyword-gap roadmap.",
+      "resourceSlugs": [
+        "marketing-plugin",
+        "google-analytics-mcp",
+        "firecrawl-mcp",
+        "bigquery-mcp"
+      ],
+      "guide": "/docs/for-marketing-and-seo",
+      "inputs": [
+        "28-day GSC Queries & Pages CSVs",
+        "Target competitor URLs",
+        "Existing sitemap"
+      ],
+      "output": "A ranked table of high-impression/low-CTR fixes, cannibalization flags, and new landing page briefs.",
+      "review": [
+        "Verify before/after date windows",
+        "Check every rewritten title is 50-65 chars",
+        "Confirm zero invented metrics"
+      ]
+    },
+    {
+      "slug": "legal-contract-review",
+      "name": "Review vendor contracts and clauses",
+      "summary": "Extract renewal dates, notice windows, liability caps, and data terms across vendor PDFs with verbatim page citations.",
+      "resourceSlugs": [
+        "legal-plugin",
+        "security-guidance-skill",
+        "google-workspace"
+      ],
+      "guide": "/docs/for-finance-and-legal",
+      "inputs": [
+        "Staging folder of 3-10 vendor PDFs",
+        "Standard clause playbook",
+        "Required citation format"
+      ],
+      "output": "A clause comparison matrix containing source_file, page_number, verbatim quote, and attorney review flags.",
+      "review": [
+        "Open cited page numbers on every high-risk clause",
+        "Route final sign-off to qualified legal counsel"
+      ]
+    },
+    {
+      "slug": "personal-finance-tracking",
+      "name": "Track expenses and cash flow",
+      "summary": "Categorize monthly statements and receipts into a formula-first workbook with duplicate and missing-value checks.",
+      "resourceSlugs": [
+        "finance-plugin",
+        "data-plugin",
+        "airtable-mcp"
+      ],
+      "guide": "/docs/for-freelancers-and-solopreneurs",
+      "inputs": [
+        "Staging folder of monthly CSVs or receipts",
+        "Category list",
+        "Currency rules"
+      ],
+      "output": "A three-tab .xlsx workbook with Raw_Data, live SUMIFS category totals, and a Checks tab.",
+      "review": [
+        "Verify zero hardcoded totals",
+        "Check mixed-currency separation",
+        "Keep originals untouched"
+      ]
+    },
+    {
+      "slug": "job-search-prep",
+      "name": "Research companies and tailor applications",
+      "summary": "Map your verified resume facts against target job descriptions and compile cited company interview briefs.",
+      "resourceSlugs": [
+        "productivity-plugin",
+        "firecrawl-mcp",
+        "notion-mcp"
+      ],
+      "guide": "/docs/for-job-search",
+      "inputs": [
+        "master-resume.md",
+        "Target job description",
+        "Public company docs"
+      ],
+      "output": "A gap-honest role fit table, one-page company brief, and draft-only follow-up notes.",
+      "review": [
+        "Confirm zero fabricated metrics or tools",
+        "Verify company facts against cited URLs"
+      ]
+    },
+    {
+      "slug": "product-launch-plan",
+      "name": "Coordinate a product launch brief",
+      "summary": "Unify product specs, engineering status, marketing copy, and launch checklists from Notion, Confluence, Linear, and Vercel.",
+      "resourceSlugs": [
+        "product-management-plugin",
+        "notion-mcp",
+        "confluence-mcp",
+        "linear-mcp",
+        "vercel-mcp"
+      ],
+      "guide": "/docs/weekly-report",
+      "inputs": [
+        "Launch date",
+        "Spec doc",
+        "Open release blockers"
+      ],
+      "output": "A dated launch readiness brief separating confirmed deliverables, open risks, and owner sign-offs.",
+      "review": [
+        "Verify deployment commit status",
+        "Confirm owner sign-offs before publishing external announcements"
+      ]
+    },
+    {
+      "slug": "customer-support-triage",
+      "name": "Triage support tickets and draft replies",
+      "summary": "Cluster recurring customer issues across Zendesk, Intercom, and Discord into a prioritized engineering handoff and draft replies.",
+      "resourceSlugs": [
+        "customer-support-plugin",
+        "zendesk-mcp",
+        "intercom-mcp",
+        "discord-mcp",
+        "linear-mcp"
+      ],
+      "guide": "/docs/email-drafts",
+      "inputs": [
+        "48-hour ticket window",
+        "Known bug list",
+        "Support tone guidelines"
+      ],
+      "output": "A grouped issue table with cited ticket IDs plus draft-only replies queued for human review.",
+      "review": [
+        "Never auto-send public replies",
+        "Strip PII before sharing internal summaries"
       ]
     }
   ],
@@ -1458,6 +1626,866 @@
         "Zapier MCP",
         "Claude Cowork Zapier",
         "Claude Cowork automation MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "skill-creator",
+      "name": "Skill Creator",
+      "summary": "Structured workflow for designing, documenting, and testing reusable Claude skills before packaging them into a plugin.",
+      "type": "skill",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/skills",
+      "sourcePath": "skill-creator",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Anthropic publishes skill authoring patterns for reusable Claude workflows across Cowork and Claude Code.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read/write access to your local skill drafting folder"
+      ],
+      "risks": [
+        "Over-broad skill instructions can override user safety checks if not explicitly bounded"
+      ],
+      "safeTest": "Draft one small Markdown skill for a 3-file test folder and verify its output schema.",
+      "categories": [
+        "build-automate",
+        "work-planning"
+      ],
+      "scenarios": [
+        "product-launch-plan"
+      ],
+      "keywords": [
+        "Claude skill creator",
+        "Claude Cowork skill creator",
+        "build Claude skills"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "code-review-plugin",
+      "name": "Code Review plugin",
+      "summary": "Structured pull-request and diff review checklist focusing on logic bugs, security regressions, and missing tests.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://github.com/anthropics/claude-code",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Anthropic documents code review commands and plugin patterns for repository review workflows.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read access to repository diffs and pull request metadata"
+      ],
+      "risks": [
+        "Automated review comments can miss runtime context unless verified against real test runs"
+      ],
+      "safeTest": "Run a read-only review on one small local diff and verify each flagged line number.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Claude code review plugin",
+        "Claude Cowork code review",
+        "Anthropic code review"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "security-guidance-skill",
+      "name": "Security Guidance skill",
+      "summary": "Review code, connector scopes, and workflow instructions for common security mistakes before deployment.",
+      "type": "skill",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/security",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Anthropic publishes security review practices applicable to both Cowork connectors and Claude Code repos.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read-only inspection of target files or configuration manifests"
+      ],
+      "risks": [
+        "A checklist pass is not a substitute for formal penetration testing or IT compliance sign-off"
+      ],
+      "safeTest": "Audit one sample config file for hardcoded secrets or overly broad write permissions.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "legal-contract-review"
+      ],
+      "keywords": [
+        "Claude security guidance",
+        "Claude Cowork security skill",
+        "Anthropic security plugin"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "claude-md-management",
+      "name": "CLAUDE.md Management",
+      "summary": "Organize and prune persistent workspace instructions so Claude stays concise, accurate, and aligned with team rules.",
+      "type": "skill",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/memory",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Anthropic documents structured workspace instruction files for repeatable multi-session workflows.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read/write access to workspace instruction files inside the staging repo"
+      ],
+      "risks": [
+        "Bloated instruction files increase token burn on every single turn"
+      ],
+      "safeTest": "Audit an existing instructions file and propose a shorter version under 100 lines without overwriting.",
+      "categories": [
+        "build-automate",
+        "work-planning"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "CLAUDE.md management",
+        "Claude workspace instructions",
+        "Claude Cowork memory"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "mcp-server-dev",
+      "name": "MCP Server Dev",
+      "summary": "Reference workflow for scaffolding, scoping, and testing custom Model Context Protocol servers for internal tools.",
+      "type": "skill",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://modelcontextprotocol.io/introduction",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Model Context Protocol documentation provides official server specifications compatible with Claude clients.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Local development workspace and test credentials only"
+      ],
+      "risks": [
+        "Custom MCP servers with broad write endpoints can expose internal APIs if not allowlisted"
+      ],
+      "safeTest": "Build a single read-only echo or health-check tool and test it locally before adding real APIs.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "MCP server dev",
+        "build MCP server Claude Cowork",
+        "custom MCP connector"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "pr-review-toolkit",
+      "name": "PR Review Toolkit",
+      "summary": "Multi-pass pull request review workflow covering architecture impact, edge cases, test coverage, and release notes.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://github.com/anthropics/claude-code",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Designed for developer pull-request review workflows in Claude Code with git/GitHub context.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read access to pull request diffs and repository files"
+      ],
+      "risks": [
+        "High-noise comments on large PRs if scope is not limited to changed files"
+      ],
+      "safeTest": "Summarize risk areas on one merged PR and compare against human review notes.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "PR review toolkit Claude",
+        "Claude Code PR review",
+        "Anthropic PR plugin"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "code-simplifier",
+      "name": "Code Simplifier",
+      "summary": "Identify unnecessary nesting, dead branches, and duplicated helpers to simplify code without changing behavior.",
+      "type": "skill",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://github.com/anthropics/claude-code",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Used in Claude Code refactoring passes verified by existing unit tests.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Local git repository access with test suite available"
+      ],
+      "risks": [
+        "Refactors without automated tests can silently break edge-case behavior"
+      ],
+      "safeTest": "Run on a single utility file with existing unit tests and verify all tests still pass.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Claude code simplifier",
+        "Anthropic code simplifier",
+        "refactor skill Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "feature-dev-plugin",
+      "name": "Feature Dev plugin",
+      "summary": "Guided spec-to-implementation workflow separating codebase discovery, architecture design, coding, and verification.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceUrl": "https://github.com/anthropics/claude-code",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Structured multi-phase feature development workflow designed for Claude Code repositories.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Local git repository read/write and test execution"
+      ],
+      "risks": [
+        "Skipping the specification step can cause wide, unintended edits across unrelated files"
+      ],
+      "safeTest": "Generate a written implementation plan for one small UI bug without editing files first.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-launch-plan"
+      ],
+      "keywords": [
+        "Claude feature dev plugin",
+        "Anthropic feature dev",
+        "Claude Code workflow"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "context7-mcp",
+      "name": "Context7 MCP",
+      "summary": "Fetch up-to-date, version-specific library documentation directly into Claude context to avoid stale API hallucinations.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://github.com/upstash/context7",
+      "homepage": "https://context7.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Upstash publishes Context7 as a read-only MCP documentation server for Claude and MCP clients.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Outbound read-only queries to public documentation indexes"
+      ],
+      "risks": [
+        "Pulling overly broad doc pages can consume extra context tokens"
+      ],
+      "safeTest": "Query one specific Next.js or React API signature and verify it against official release docs.",
+      "categories": [
+        "build-automate",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Context7 MCP",
+        "Claude Cowork Context7",
+        "Upstash Context7 MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "gitlab-mcp",
+      "name": "GitLab MCP",
+      "summary": "Inspect GitLab projects, merge requests, issues, and CI pipeline summaries for engineering status reports.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.gitlab.com/",
+      "homepage": "https://about.gitlab.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "GitLab supports scoped API and MCP integrations for read-first issue and merge request reporting.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Scoped GitLab personal or project access token (start with read_api)"
+      ],
+      "risks": [
+        "Write tokens can modify merge requests, labels, or CI variables if not restricted"
+      ],
+      "safeTest": "List five open merge requests in one named project using a read-only token.",
+      "categories": [
+        "build-automate",
+        "work-planning"
+      ],
+      "scenarios": [
+        "weekly-report",
+        "product-triage"
+      ],
+      "keywords": [
+        "GitLab MCP",
+        "Claude Cowork GitLab",
+        "connect GitLab to Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "postgres-mcp",
+      "name": "PostgreSQL MCP",
+      "summary": "Inspect PostgreSQL table schemas and execute strictly read-only analytical queries for business and ops reporting.",
+      "type": "mcp",
+      "sourceClass": "community",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Reference PostgreSQL MCP pattern documented in the Model Context Protocol servers repository.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Dedicated read-only database role pointing to a replica or staging database"
+      ],
+      "risks": [
+        "Never connect a superuser or write-enabled production credential; large unindexed queries can load the DB"
+      ],
+      "safeTest": "Connect a read-only replica role and list table names in the public schema with LIMIT 5.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "revenue-ops-review",
+        "excel-reconciliation"
+      ],
+      "keywords": [
+        "PostgreSQL MCP",
+        "Postgres MCP Claude Cowork",
+        "SQL MCP Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "firebase-mcp",
+      "name": "Firebase MCP",
+      "summary": "Inspect Firebase project settings, Firestore rules, and deployment diagnostics from Claude workflows.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://firebase.google.com/docs/cli/mcp-server",
+      "homepage": "https://firebase.google.com/",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Google documents the official Firebase CLI MCP server for project inspection and tooling.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Authenticated Firebase CLI project access (start with a non-production project)"
+      ],
+      "risks": [
+        "Write operations against production Firestore or Auth collections can affect live users"
+      ],
+      "safeTest": "List configured apps in a staging Firebase project without modifying rules or data.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Firebase MCP",
+        "Claude Cowork Firebase",
+        "Firebase CLI MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "terraform-mcp",
+      "name": "Terraform MCP",
+      "summary": "Look up Terraform Registry provider docs, modules, and schema arguments to validate infrastructure plans.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://github.com/hashicorp/terraform-mcp-server",
+      "homepage": "https://www.terraform.io/",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "HashiCorp maintains the official Terraform MCP server for provider and module documentation lookup.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read-only queries to Terraform Registry documentation"
+      ],
+      "risks": [
+        "Always run terraform plan and human review before applying any generated HCL changes"
+      ],
+      "safeTest": "Query the latest argument reference for one AWS or Cloudflare resource block.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Terraform MCP",
+        "HashiCorp Terraform MCP",
+        "Claude Terraform MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "sentry-mcp",
+      "name": "Sentry MCP",
+      "summary": "Pull Sentry error groups, stack traces, and release regressions into triage briefs and weekly engineering reports.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.sentry.io/product/sentry-mcp/",
+      "homepage": "https://sentry.io/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Sentry publishes an official remote MCP server documented for Claude integrations.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Scoped Sentry organization and project read permissions"
+      ],
+      "risks": [
+        "Error payloads may include user metadata; respect internal PII policies when sharing summaries"
+      ],
+      "safeTest": "List the top five unresolved issues in one staging Sentry project over the past 7 days.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage",
+        "weekly-report"
+      ],
+      "keywords": [
+        "Sentry MCP",
+        "Claude Cowork Sentry",
+        "Sentry MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "datadog-mcp",
+      "name": "Datadog MCP",
+      "summary": "Query Datadog monitors, incident timelines, and service metrics to draft postmortems and ops reviews.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.datadoghq.com/",
+      "homepage": "https://www.datadoghq.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Datadog supports scoped API and MCP observability workflows for incident and monitor inspection.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read-only Datadog API/application keys scoped to specific monitors or dashboards"
+      ],
+      "risks": [
+        "Broad log queries can return high-volume noise or sensitive operational fields"
+      ],
+      "safeTest": "Fetch the status of one named monitor over the last 24 hours without altering alert thresholds.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "weekly-report",
+        "product-triage"
+      ],
+      "keywords": [
+        "Datadog MCP",
+        "Claude Cowork Datadog",
+        "Datadog observability MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "cloudflare-mcp",
+      "name": "Cloudflare MCP",
+      "summary": "Inspect Cloudflare Workers, DNS zones, analytics, and documentation via Cloudflare's official MCP servers.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "homepage": "https://www.cloudflare.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Cloudflare publishes official remote MCP servers for docs, observability, Workers, and zone management.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Granular Cloudflare OAuth scopes limited to the specific service server you connect"
+      ],
+      "risks": [
+        "DNS, WAF, or Worker mutations can immediately disrupt production traffic if approved without review"
+      ],
+      "safeTest": "Connect the read-only Cloudflare Docs or Observability server and inspect one Worker's recent error count.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Cloudflare MCP",
+        "Claude Cowork Cloudflare",
+        "Cloudflare remote MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "vercel-mcp",
+      "name": "Vercel MCP",
+      "summary": "Check Vercel deployment statuses, build logs, and preview URLs to streamline release verification and QA briefs.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://vercel.com/docs/mcp/vercel-mcp",
+      "homepage": "https://vercel.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Vercel documents its official remote MCP server for inspecting deployments and project logs.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Authorized Vercel team and project scopes granted via OAuth"
+      ],
+      "risks": [
+        "Environment variable or production promotion actions must always remain human-approved"
+      ],
+      "safeTest": "List the last three deployments for one project and verify their commit hashes and ready states.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-launch-plan",
+        "product-triage"
+      ],
+      "keywords": [
+        "Vercel MCP",
+        "Claude Cowork Vercel",
+        "Vercel deployment MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "bigquery-mcp",
+      "name": "BigQuery MCP",
+      "summary": "Inspect Google BigQuery datasets and run bounded read-only SQL queries for marketing and product analytics.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://cloud.google.com/bigquery/docs",
+      "homepage": "https://cloud.google.com/bigquery",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "BigQuery integrates with MCP analytics workflows using read-only IAM roles and dry-run byte limits.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "BigQuery Data Viewer + Job User IAM role with maximum_bytes_billed guardrails"
+      ],
+      "risks": [
+        "Unbounded SELECT * scans on multi-terabyte tables can incur unexpected GCP query costs"
+      ],
+      "safeTest": "List table schemas in one analytics dataset and run a dry-run byte estimate before executing SQL.",
+      "categories": [
+        "research-marketing",
+        "business-operations"
+      ],
+      "scenarios": [
+        "seo-content-audit",
+        "revenue-ops-review"
+      ],
+      "keywords": [
+        "BigQuery MCP",
+        "Claude Cowork BigQuery",
+        "Google BigQuery MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "snowflake-mcp",
+      "name": "Snowflake MCP",
+      "summary": "Query governed Snowflake views and semantic models to produce cited executive KPI briefs and variance tables.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.snowflake.com/",
+      "homepage": "https://www.snowflake.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Snowflake supports governed read-only warehouse access for AI analytics and MCP reporting workflows.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Dedicated read-only Snowflake role with warehouse timeout and cost limits"
+      ],
+      "risks": [
+        "Heavy ad-hoc queries can spin up warehouse credits if role limits are not configured"
+      ],
+      "safeTest": "Inspect one curated reporting view and return aggregate monthly counts for the last 3 months.",
+      "categories": [
+        "business-operations"
+      ],
+      "scenarios": [
+        "revenue-ops-review",
+        "excel-reconciliation"
+      ],
+      "keywords": [
+        "Snowflake MCP",
+        "Claude Cowork Snowflake",
+        "Snowflake analytics MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "zendesk-mcp",
+      "name": "Zendesk MCP",
+      "summary": "Analyze Zendesk support queues, recurring bug themes, and CSAT trends, and prepare draft-only customer replies.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://developer.zendesk.com/",
+      "homepage": "https://www.zendesk.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web"
+      ],
+      "compatibilityEvidence": "Zendesk ticket and help-center data connects cleanly for read-first support triage and draft replies.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Scoped Zendesk agent or read-only API permissions"
+      ],
+      "risks": [
+        "Never allow automated public ticket replies without human review of account specifics and PII"
+      ],
+      "safeTest": "Summarize the top five tagged tickets from the last 48 hours and cite each ticket ID.",
+      "categories": [
+        "communication",
+        "business-operations"
+      ],
+      "scenarios": [
+        "customer-support-triage",
+        "weekly-report"
+      ],
+      "keywords": [
+        "Zendesk MCP",
+        "Claude Cowork Zendesk",
+        "support triage MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "intercom-mcp",
+      "name": "Intercom MCP",
+      "summary": "Search Intercom customer conversations and help articles to surface onboarding friction and product feedback.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://developers.intercom.com/docs/guides/mcp",
+      "homepage": "https://www.intercom.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web"
+      ],
+      "compatibilityEvidence": "Intercom publishes an official MCP integration guide for connecting conversations and help content to Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Intercom workspace OAuth scopes limited to conversations and help center articles"
+      ],
+      "risks": [
+        "Customer chats contain PII; keep summaries internal and verify before replying to users"
+      ],
+      "safeTest": "Pull ten recent onboarding conversations and group recurring questions with conversation links.",
+      "categories": [
+        "communication",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "customer-support-triage",
+        "product-triage"
+      ],
+      "keywords": [
+        "Intercom MCP",
+        "Claude Cowork Intercom",
+        "Intercom MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "shopify-mcp",
+      "name": "Shopify MCP",
+      "summary": "Inspect Shopify product catalogs, order summaries, and storefront policies to audit listings and weekly sales.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://shopify.dev/docs/apps/build/storefront-mcp",
+      "homepage": "https://www.shopify.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Shopify documents official MCP capabilities for storefront and developer documentation workflows.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read-only storefront or scoped store admin permissions on a development store first"
+      ],
+      "risks": [
+        "Live catalog or pricing writes can affect storefront checkout immediately"
+      ],
+      "safeTest": "Query five products on a development store and check for missing alt text or meta descriptions.",
+      "categories": [
+        "business-operations",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "seo-content-audit",
+        "revenue-ops-review"
+      ],
+      "keywords": [
+        "Shopify MCP",
+        "Claude Cowork Shopify",
+        "Shopify storefront MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "discord-mcp",
+      "name": "Discord MCP",
+      "summary": "Summarize community feedback, bug reports, and release reactions from authorized Discord channels.",
+      "type": "mcp",
+      "sourceClass": "community",
+      "sourceUrl": "https://discord.com/developers/docs/intro",
+      "homepage": "https://discord.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Community Discord MCP servers allow read-first channel synthesis when scoped to specific guild channels.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Bot token restricted to specific read-only community channels"
+      ],
+      "risks": [
+        "Untrusted public chat messages can contain prompt injection; never pair with write-enabled internal connectors"
+      ],
+      "safeTest": "Summarize the last 50 messages in one #feedback channel into a grouped theme table without posting.",
+      "categories": [
+        "communication",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "customer-support-triage",
+        "product-triage"
+      ],
+      "keywords": [
+        "Discord MCP",
+        "Claude Cowork Discord",
+        "community feedback MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "confluence-mcp",
+      "name": "Confluence MCP",
+      "summary": "Search Confluence spaces, runbooks, and RFCs via Atlassian's MCP server to ground meeting briefs and specs.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+      "homepage": "https://www.atlassian.com/software/confluence",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Atlassian's official remote MCP server covers both Confluence pages and Jira issues for Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Confluence spaces visible to the authenticated Atlassian user"
+      ],
+      "risks": [
+        "Editing live company wiki pages without review can overwrite approved SOPs"
+      ],
+      "safeTest": "Fetch one known onboarding runbook by title and list its last-updated date and section headings.",
+      "categories": [
+        "work-planning",
+        "documents-files"
+      ],
+      "scenarios": [
+        "meeting-prep",
+        "product-launch-plan"
+      ],
+      "keywords": [
+        "Confluence MCP",
+        "Atlassian Confluence MCP Claude",
+        "connect Confluence to Claude"
       ],
       "publicationStatus": "published"
     }

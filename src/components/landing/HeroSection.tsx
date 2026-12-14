@@ -5,7 +5,7 @@ import Link from "next/link";
 const highlights = [
   { icon: Sparkles, label: "Included with Claude Pro ($20/mo) & Max" },
   { icon: MonitorSmartphone, label: "macOS, Windows & Web" },
-  { icon: Layers, label: "37 Guides · 31 Reviewed MCPs & Plugins" },
+  { icon: Layers, label: "45 Guides · 55 Reviewed MCPs & Plugins" },
 ];
 
 export function HeroSection() {
@@ -52,7 +52,7 @@ export function HeroSection() {
               href="/library"
               className="inline-flex min-h-11 items-center gap-1.5 px-2 py-2 text-sm font-semibold text-[#9a4420] underline-offset-4 hover:underline dark:text-[#f3b695]"
             >
-              Browse 31 Plugins &amp; MCPs
+              Browse 55 Plugins &amp; MCPs
             </Link>
           </div>
 
