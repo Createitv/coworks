@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T00:00:00.000Z",
+  "generatedAt": "2026-12-14T15:00:00Z",
   "categories": [
     {
       "slug": "work-planning",
@@ -15,7 +15,9 @@
             "slack-plugin",
             "google-workspace",
             "microsoft-365",
-            "enterprise-search-plugin"
+            "enterprise-search-plugin",
+            "notion-mcp",
+            "asana-mcp"
           ]
         },
         {
@@ -26,7 +28,10 @@
             "productivity-plugin",
             "operations-plugin",
             "data-plugin",
-            "google-analytics-mcp"
+            "google-analytics-mcp",
+            "linear-mcp",
+            "jira-mcp",
+            "asana-mcp"
           ]
         }
       ]
@@ -44,7 +49,9 @@
             "google-workspace",
             "microsoft-365",
             "design-plugin",
-            "legal-plugin"
+            "legal-plugin",
+            "notion-mcp",
+            "airtable-mcp"
           ]
         }
       ]
@@ -63,7 +70,8 @@
             "microsoft-365",
             "slack-plugin",
             "sales-plugin",
-            "customer-support-plugin"
+            "customer-support-plugin",
+            "salesforce-mcp"
           ]
         }
       ]
@@ -92,7 +100,9 @@
             "marketing-plugin",
             "design-plugin",
             "google-analytics-mcp",
-            "hubspot-mcp"
+            "hubspot-mcp",
+            "notion-mcp",
+            "figma-mcp"
           ]
         }
       ]
@@ -110,7 +120,11 @@
             "sales-plugin",
             "hubspot-mcp",
             "customer-support-plugin",
-            "finance-plugin"
+            "finance-plugin",
+            "stripe-mcp",
+            "salesforce-mcp",
+            "airtable-mcp",
+            "zapier-mcp"
           ]
         }
       ]
@@ -128,7 +142,12 @@
             "github-plugin",
             "frontend-design-skill",
             "playwright-plugin",
-            "firecrawl-mcp"
+            "firecrawl-mcp",
+            "linear-mcp",
+            "jira-mcp",
+            "figma-mcp",
+            "supabase-mcp",
+            "zapier-mcp"
           ]
         }
       ]
@@ -221,6 +240,140 @@
         "Trace every number",
         "Preserve caveats",
         "Approve the outline before layout"
+      ]
+    },
+    {
+      "slug": "competitor-research",
+      "name": "Research competitors with cited sources",
+      "summary": "Gather pricing, positioning, and feature changes across competitor pages into one verifiable comparison matrix.",
+      "resourceSlugs": [
+        "firecrawl-mcp",
+        "marketing-plugin",
+        "enterprise-search-plugin"
+      ],
+      "guide": "/docs/research-brief",
+      "inputs": [
+        "Competitor URLs",
+        "Comparison rubric",
+        "Target audience notes"
+      ],
+      "output": "A side-by-side comparison table with dated source URLs and explicit evidence gaps.",
+      "review": [
+        "Open cited competitor URLs",
+        "Verify pricing dates",
+        "Separate observed facts from assumptions"
+      ]
+    },
+    {
+      "slug": "excel-reconciliation",
+      "name": "Reconcile spreadsheets and receipts",
+      "summary": "Extract mixed invoices or exports into a three-tab workbook with live Excel formulas and automated check flags.",
+      "resourceSlugs": [
+        "finance-plugin",
+        "data-plugin",
+        "google-workspace",
+        "airtable-mcp"
+      ],
+      "guide": "/docs/excel-and-spreadsheets",
+      "inputs": [
+        "Staging folder of receipts or CSVs",
+        "Required column schema",
+        "Currency rules"
+      ],
+      "output": "A formula-driven .xlsx workbook with Raw_Data, Summary (SUMIFS), and Checks tabs.",
+      "review": [
+        "Verify zero hardcoded totals",
+        "Inspect every CHECK_AMOUNT or DUPLICATE flag",
+        "Confirm source files untouched"
+      ]
+    },
+    {
+      "slug": "pdf-batch-extraction",
+      "name": "Extract structured tables from PDFs",
+      "summary": "Convert a folder of digital or scanned vendor PDFs into an auditable table with file and page citations.",
+      "resourceSlugs": [
+        "operations-plugin",
+        "legal-plugin",
+        "finance-plugin"
+      ],
+      "guide": "/docs/pdf-workflows",
+      "inputs": [
+        "Staging folder of 3-15 PDFs",
+        "Field schema",
+        "Confidence flag rules"
+      ],
+      "output": "A CSV or spreadsheet containing extracted fields plus source_file, page_number, and review_note columns.",
+      "review": [
+        "Spot-check low-confidence scan rows against the cited page",
+        "Verify row count matches file count"
+      ]
+    },
+    {
+      "slug": "content-campaign",
+      "name": "Plan and audit a content campaign",
+      "summary": "Combine search performance, CRM funnel notes, and editorial trackers into a prioritized content roadmap.",
+      "resourceSlugs": [
+        "marketing-plugin",
+        "google-analytics-mcp",
+        "notion-mcp",
+        "hubspot-mcp"
+      ],
+      "guide": "/docs/use-cases",
+      "inputs": [
+        "Campaign goal",
+        "Analytics window",
+        "Approved Notion or Drive content tracker"
+      ],
+      "output": "A prioritized content brief table with target queries, owners, and measurement checkpoints.",
+      "review": [
+        "Verify analytics date window",
+        "Confirm draft-only mode before editing Notion or HubSpot"
+      ]
+    },
+    {
+      "slug": "product-triage",
+      "name": "Triage issues and roadmap feedback",
+      "summary": "Synthesize Linear or Jira tickets, GitHub issues, and Slack threads into one prioritized engineering triage brief.",
+      "resourceSlugs": [
+        "product-management-plugin",
+        "linear-mcp",
+        "jira-mcp",
+        "github-plugin",
+        "slack-plugin"
+      ],
+      "guide": "/docs/weekly-report",
+      "inputs": [
+        "Project scope",
+        "Reporting window",
+        "Ticket priority rubric"
+      ],
+      "output": "A grouped triage table linking every theme back to exact ticket IDs and customer threads.",
+      "review": [
+        "Verify ticket IDs and owners",
+        "Approve any proposed status changes before writing back"
+      ]
+    },
+    {
+      "slug": "revenue-ops-review",
+      "name": "Audit pipeline and revenue metrics",
+      "summary": "Cross-check CRM deal stages and billing records to flag stale deals, missing fields, and forecast risks.",
+      "resourceSlugs": [
+        "sales-plugin",
+        "hubspot-mcp",
+        "salesforce-mcp",
+        "stripe-mcp",
+        "data-plugin"
+      ],
+      "guide": "/docs/excel-and-spreadsheets",
+      "inputs": [
+        "Quarter window",
+        "Read-only CRM and test/read-only billing scope",
+        "Stage definitions"
+      ],
+      "output": "A weekly revenue-ops exception sheet with cited deal IDs and formula-checked totals.",
+      "review": [
+        "Verify sandbox vs. production scope",
+        "Confirm read-only queries before any CRM field edits"
       ]
     }
   ],
@@ -932,6 +1085,379 @@
       ],
       "keywords": [
         "Claude Cowork enterprise search plugin"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "notion-mcp",
+      "name": "Notion MCP",
+      "summary": "Search, read, and draft structured pages and database entries inside an authorized Notion workspace.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://developers.notion.com/docs/mcp",
+      "homepage": "https://www.notion.so/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Notion publishes an official MCP server documented for Claude connectors and MCP clients.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Authorized Notion pages and databases shared with the integration"
+      ],
+      "risks": [
+        "Write actions can edit shared team wikis or append rows to live databases if unreviewed"
+      ],
+      "safeTest": "Search for one known wiki page by exact title and summarize its headings without editing it.",
+      "categories": [
+        "work-planning",
+        "documents-files"
+      ],
+      "scenarios": [
+        "meeting-prep",
+        "content-campaign"
+      ],
+      "keywords": [
+        "Notion MCP",
+        "Claude Cowork Notion MCP",
+        "connect Notion to Claude Cowork"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "linear-mcp",
+      "name": "Linear MCP",
+      "summary": "Query Linear issues, cycles, and project updates, and draft structured issue updates or sprint summaries.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://linear.app/docs/mcp",
+      "homepage": "https://linear.app/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Linear maintains an official remote MCP server for Claude and compatible MCP clients.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Linear workspace teams, issues, and projects visible to the authenticated user"
+      ],
+      "risks": [
+        "Issue mutations or status changes can trigger team notifications and sprint metric shifts"
+      ],
+      "safeTest": "List five open issues in one named team and verify their identifiers and assignees.",
+      "categories": [
+        "build-automate",
+        "work-planning"
+      ],
+      "scenarios": [
+        "weekly-report",
+        "product-triage"
+      ],
+      "keywords": [
+        "Linear MCP",
+        "Claude Cowork Linear MCP",
+        "Linear Claude integration"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "jira-mcp",
+      "name": "Jira MCP",
+      "summary": "Read Jira projects, epics, and tickets through Atlassian's MCP integration to build sprint reports and triage briefs.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+      "homepage": "https://www.atlassian.com/software/jira",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Atlassian documents its remote MCP server for connecting Jira and Confluence to Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Atlassian site projects and issues permitted by the user's OAuth scopes"
+      ],
+      "risks": [
+        "Bulk ticket transitions or comment writes can notify stakeholders across engineering boards"
+      ],
+      "safeTest": "Fetch one known Jira issue key and verify its status, assignee, and linked epic.",
+      "categories": [
+        "build-automate",
+        "work-planning"
+      ],
+      "scenarios": [
+        "weekly-report",
+        "product-triage"
+      ],
+      "keywords": [
+        "Jira MCP",
+        "Atlassian MCP Claude Cowork",
+        "connect Jira to Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "figma-mcp",
+      "name": "Figma MCP",
+      "summary": "Inspect Figma frames, design tokens, and component hierarchy to align product specs and front-end briefs.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-Server",
+      "homepage": "https://www.figma.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Figma documents its official MCP server for exposing frame structure and variables to Claude clients.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Read access to selected Figma files, frames, and design variables"
+      ],
+      "risks": [
+        "Large multi-page design files can consume significant context allowance if queried broadly"
+      ],
+      "safeTest": "Read one named component frame and verify its spacing tokens and text labels.",
+      "categories": [
+        "build-automate",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Figma MCP",
+        "Claude Cowork Figma MCP",
+        "Figma Dev Mode MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "airtable-mcp",
+      "name": "Airtable MCP",
+      "summary": "Inspect Airtable bases, tables, and views to audit operational trackers and compile structured summaries.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://www.airtable.com/",
+      "homepage": "https://www.airtable.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Airtable bases connect via scoped API/MCP integrations for read-first operational reporting.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Scoped Airtable bases and tables authorized via token or OAuth"
+      ],
+      "risks": [
+        "Unreviewed record updates can overwrite formulas, linked records, or downstream automations"
+      ],
+      "safeTest": "List the schema and first five rows of one non-production Airtable view.",
+      "categories": [
+        "business-operations",
+        "documents-files"
+      ],
+      "scenarios": [
+        "content-campaign",
+        "excel-reconciliation"
+      ],
+      "keywords": [
+        "Airtable MCP",
+        "Claude Cowork Airtable",
+        "connect Airtable to Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "asana-mcp",
+      "name": "Asana MCP",
+      "summary": "Read Asana projects, milestones, and overdue tasks to generate weekly status briefs and meeting agendas.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://developers.asana.com/docs/using-asanas-model-context-protocol-mcp-server",
+      "homepage": "https://asana.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Asana publishes an official MCP server documented for Claude and MCP-compatible assistants.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Asana workspaces, projects, and tasks accessible to the authenticated account"
+      ],
+      "risks": [
+        "Creating or reassigning tasks without approval can clutter active project boards"
+      ],
+      "safeTest": "Retrieve tasks due this week in one named Asana project and verify owner names.",
+      "categories": [
+        "work-planning",
+        "business-operations"
+      ],
+      "scenarios": [
+        "meeting-prep",
+        "weekly-report"
+      ],
+      "keywords": [
+        "Asana MCP",
+        "Claude Cowork Asana",
+        "connect Asana to Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "stripe-mcp",
+      "name": "Stripe MCP",
+      "summary": "Inspect Stripe invoices, subscriptions, and payment events in test or read-only mode for revenue audits.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.stripe.com/mcp",
+      "homepage": "https://stripe.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Stripe maintains an official MCP server with explicit test-mode and scoped-key documentation.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Restricted Stripe API key scopes (start with test mode or read-only billing scopes)"
+      ],
+      "risks": [
+        "Live write keys can issue refunds, cancel subscriptions, or create invoices if not strictly restricted"
+      ],
+      "safeTest": "Connect a Stripe test-mode read-only key and list the last five test invoices.",
+      "categories": [
+        "business-operations"
+      ],
+      "scenarios": [
+        "revenue-ops-review",
+        "excel-reconciliation"
+      ],
+      "keywords": [
+        "Stripe MCP",
+        "Claude Cowork Stripe MCP",
+        "Stripe revenue audit MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "salesforce-mcp",
+      "name": "Salesforce MCP",
+      "summary": "Query Salesforce accounts, opportunities, and pipeline stages to prepare account briefs and forecast checks.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://developer.salesforce.com/",
+      "homepage": "https://www.salesforce.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web"
+      ],
+      "compatibilityEvidence": "Salesforce supports scoped CRM connector workflows for account research and pipeline summaries.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Salesforce org objects visible to the authenticated user's profile and permission sets"
+      ],
+      "risks": [
+        "CRM records contain sensitive customer PII and revenue data; always verify sandbox vs. production orgs"
+      ],
+      "safeTest": "Read one known sandbox opportunity and verify stage, close date, and amount.",
+      "categories": [
+        "business-operations",
+        "communication"
+      ],
+      "scenarios": [
+        "revenue-ops-review",
+        "meeting-prep"
+      ],
+      "keywords": [
+        "Salesforce MCP",
+        "Claude Cowork Salesforce",
+        "connect Salesforce to Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "supabase-mcp",
+      "name": "Supabase MCP",
+      "summary": "Inspect Supabase database schemas, run read-only SQL checks, and summarize operational metrics safely.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://supabase.com/docs/guides/getting-started/mcp",
+      "homepage": "https://supabase.com/",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Supabase publishes an official MCP server with read-only mode and project scoping options.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Scoped Supabase project access (enable read-only mode for reporting workflows)"
+      ],
+      "risks": [
+        "Write-enabled database connections can alter tables or production rows if queries are not locked down"
+      ],
+      "safeTest": "Enable read-only mode on a staging project and list public table names and row counts.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage",
+        "revenue-ops-review"
+      ],
+      "keywords": [
+        "Supabase MCP",
+        "Claude Cowork Supabase MCP",
+        "Postgres MCP Claude"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "zapier-mcp",
+      "name": "Zapier MCP",
+      "summary": "Expose selected Zapier actions to Claude Cowork so deterministic SaaS automations can be triggered with approval.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://zapier.com/mcp",
+      "homepage": "https://zapier.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Zapier publishes an official MCP endpoint allowing per-action allowlists for Claude clients.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-14",
+      "permissions": [
+        "Only the specific Zapier actions explicitly enabled on your MCP allowlist"
+      ],
+      "risks": [
+        "Enabling broad write actions across email, CRM, or billing apps widens blast radius quickly"
+      ],
+      "safeTest": "Allowlist one read-only lookup action and verify the returned record before adding any write Zap.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "content-campaign",
+        "revenue-ops-review"
+      ],
+      "keywords": [
+        "Zapier MCP",
+        "Claude Cowork Zapier",
+        "Claude Cowork automation MCP"
       ],
       "publicationStatus": "published"
     }

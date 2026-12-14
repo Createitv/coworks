@@ -30,12 +30,18 @@ const library = [
 ];
 
 const featuredResources = [
-  { label: "Google Workspace connector", href: "/docs/google-workspace-connector" },
-  { label: "Microsoft 365 connector", href: "/docs/microsoft-365-connector" },
+  { label: "What is Claude Cowork?", href: "/docs/introduction" },
+  { label: "Cowork vs. Claude Code", href: "/docs/cowork-vs-claude-code" },
+  { label: "Download (Mac & Windows)", href: "/docs/download-and-platforms" },
+  { label: "Cowork vs. Make & n8n", href: "/docs/cowork-vs-automation-tools" },
+  { label: "Excel & Spreadsheets", href: "/docs/excel-and-spreadsheets" },
+  { label: "PDF Workflows", href: "/docs/pdf-workflows" },
+  { label: "MCP Servers Guide", href: "/docs/mcp-servers-guide" },
+  { label: "Security & Enterprise", href: "/docs/security-and-enterprise" },
+  { label: "Usage Limits", href: "/docs/usage-limits" },
+  { label: "Notion MCP", href: "/library/resources/notion-mcp" },
+  { label: "Linear MCP", href: "/library/resources/linear-mcp" },
   { label: "Google Analytics MCP", href: "/library/resources/google-analytics-mcp" },
-  { label: "HubSpot MCP", href: "/library/resources/hubspot-mcp" },
-  { label: "Productivity plugin", href: "/library/resources/productivity-plugin" },
-  { label: "Claude Cowork vs. ChatGPT & Copilot", href: "/docs/comparison" },
 ];
 
 const homeFaqs = [

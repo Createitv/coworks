@@ -22,7 +22,7 @@ test("renders the resource directory with task navigation and trust filters", ()
   assert.match(html, /Source and provenance/);
   assert.match(html, /Work and planning/);
   assert.match(html, /Prepare for a meeting/);
-  assert.match(html, /21 resources/);
+  assert.match(html, new RegExp(`${getPublishedResources().length} resources`));
 });
 
 test("renders a directed empty state for filters with no matches", () => {

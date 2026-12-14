@@ -1,28 +1,53 @@
 ---
-title: "What Is Claude Cowork? Tasks, Outputs, and Examples"
-description: "Learn what Claude Cowork does, what it can deliver, and when to use web or Claude Desktop. Try a receipt workflow with an answer key."
+title: "What Is Claude Cowork? Capabilities, Examples & When to Use It (2026)"
+description: "What is Claude Cowork, how it differs from Claude Chat and Claude Code, what files it can deliver, and when to use it—with a reproducible sample workflow."
+keywords:
+  - "what is Claude Cowork"
+  - "Claude Cowork"
+  - "Claude Cowork capabilities"
+  - "what can Claude Cowork do"
 slug: "introduction"
 order: 1
-answer: "Claude Cowork turns a brief and approved sources into a deliverable such as a report, spreadsheet, or organized folder. Use it when a task requires several steps and you can check the finished result."
+answer: "Claude Cowork is Anthropic's multi-step task mode in Claude that turns a written brief and approved files or app connectors into finished deliverables—such as spreadsheets, reports, slides, or organized folders. Use it when a task has multiple steps and a clear output you can verify; skip it for quick one-turn questions or deterministic software engineering."
 ---
 
-Claude Cowork is a way to give Claude a multi-step task and review the resulting work. You can ask for a spreadsheet from receipts, a summary with references from a set of documents, or a plan for organizing a folder. The output depends on the files and services you let Claude use.
+Most explanations of Claude Cowork treat it like "a smarter chat." That framing misses the real shift. **Claude Cowork is a delegation workflow, not a Q&A box**: you give it a bounded brief, approved files or connectors, and explicit review rules, and it plans and executes the intermediate steps until a deliverable is ready for you to check.
 
-## What can Claude Cowork do?
+## How Claude Cowork differs from Claude Chat and Claude Code
 
-| Input | Task | Output to verify |
+| Surface | Best used for | Primary input | Primary output | How you verify |
+| --- | --- | --- | --- | --- |
+| **Claude Chat** | Fast thinking, drafting, explaining, one-turn edits | Prompt + pasted snippets or small uploads | Text answer or single artifact | Read the reply directly |
+| **Claude Cowork** | Multi-step knowledge work across folders and workplace apps | Connected local folders, Docs/Drive/M365, MCP connectors | Spreadsheets, briefs, decks, move plans, email drafts | Check citations, formulas, and answer keys |
+| **Claude Code** | Software engineering inside codebases | Git repositories, terminals, test suites | Code diffs, tests, PRs | Run automated tests and code review |
+
+If you are deciding between Cowork and Claude Code, read the full [Claude Cowork vs. Claude Code guide](/docs/cowork-vs-claude-code).
+
+## What can Claude Cowork actually deliver?
+
+| Input | Multi-step task | Output you can audit |
 | --- | --- | --- |
-| Receipts in an approved folder | Extract fields, detect duplicates, and flag unreadable amounts | A CSV and a review note |
-| Notes from several meetings | Pull out decisions, owners, and open questions | An action list that points back to the notes |
-| A folder with duplicate filenames | Propose a destination for each file | A move plan that accounts for every source file |
+| Receipts or invoices in a staging folder | Extract rows, flag duplicates, leave unreadable values blank | A formula-checked CSV/spreadsheet and exception note |
+| Notes, emails, and calendar context | Synthesize decisions, owners, and open questions | A one-page [meeting brief](/docs/meeting-prep) with source links |
+| A messy folder with duplicate names | Inspect filenames and dates before moving anything | A dry-run [file organization plan](/docs/file-organization) |
+| A long quarterly report | Outline narrative claims with caveats, then build slides | A verified [report-to-slides deck](/docs/report-to-slides) |
 
-The [receipt audit](/docs/receipt-audit) includes three synthetic input files and a reference CSV. The expected result is two distinct receipt IDs, one missing amount, and a known subtotal of USD 12.50. You can compare your own run with that answer key.
+Want to verify how Cowork behaves before trusting it with real work? Run the [receipt audit exercise](/docs/receipt-audit): it ships with three synthetic input files and a reference CSV (two distinct receipt IDs, one flagged missing amount, known subtotal USD 12.50) so you can grade the output objectively.
 
-## Where do I use it?
+## When NOT to use Claude Cowork (our honest view)
 
-Start from Claude on a supported plan and platform. Tasks that need a folder on your computer can depend on Claude Desktop and its connection to that folder. Availability varies by account and workspace. Check [Anthropic's platform guide](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile).
+Cowork is impressive, but using it on the wrong job wastes time and usage allowance:
 
-- [Open Cowork and start a task](/docs/setup#start)
-- [Check plans and pricing](/docs/plans-and-pricing)
-- [Browse prompts and verification checks](/docs/templates)
-- [Troubleshoot access and task failures](/docs/troubleshooting)
+- **Skip it for 30-second questions.** Regular chat is faster and burns far fewer tokens.
+- **Skip it for high-volume deterministic automation.** If the exact same API payload needs to move 1,000 times a day with zero judgment, use Make, n8n, or Zapier instead—see [Claude Cowork vs. Make, n8n & Zapier](/docs/cowork-vs-automation-tools).
+- **Skip it on live production folders without backups.** Always work on a dedicated staging copy folder first and require approval before moving, deleting, or sending anything.
+
+## Where do you use it and what does it cost?
+
+Anthropic lists Claude Cowork for eligible paid Claude plans (Pro, Max, Team, and Enterprise), depending on platform and workspace settings. Tasks that need direct access to folders on your computer rely on **Claude Desktop** (macOS or Windows), while cloud-only and connector tasks can run on web where enabled.
+
+- [Open Claude Cowork and fix a missing tab](/docs/setup)
+- [Download and platform guide (macOS, Windows & Web)](/docs/download-and-platforms)
+- [Compare Claude Cowork plans and pricing](/docs/plans-and-pricing)
+- [Browse reviewed plugins and MCP connectors](/library)
+- [Copy verified prompt templates](/docs/templates)

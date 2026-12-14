@@ -11,10 +11,17 @@ export type EditorialReview = {
 };
 
 const sources: Record<string, EditorialReview["sources"]> = {
-  introduction: [availability],
+  introduction: [availability, platforms],
   "how-it-works": [availability, platforms],
   setup: [availability, platforms],
+  "download-and-platforms": [availability, platforms],
   "plans-and-pricing": [availability, pricing],
+  "usage-limits": [availability, pricing],
+  "security-and-enterprise": [availability, platforms],
+  "cowork-vs-claude-code": [availability, platforms],
+  "cowork-vs-automation-tools": [availability],
+  "build-custom-plugin": [plugins, { label: "Anthropic: Knowledge-work plugins source repository", url: "https://github.com/anthropics/knowledge-work-plugins" }],
+  "mcp-servers-guide": [plugins, googleWorkspace, microsoft365],
   faq: [availability, pricing],
   dispatch: [{ label: "Claude Help: Assign tasks from anywhere with Dispatch", url: "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork" }, platforms],
   "plugin-directory": [plugins, { label: "Anthropic: Knowledge-work plugins source repository", url: "https://github.com/anthropics/knowledge-work-plugins" }],
@@ -24,5 +31,5 @@ const sources: Record<string, EditorialReview["sources"]> = {
 };
 
 export function getEditorialReview(slug: string): EditorialReview | undefined {
-  return Object.hasOwn(sources, slug) ? { checkedOn: "2026-11-12", sources: sources[slug] } : undefined;
+  return Object.hasOwn(sources, slug) ? { checkedOn: "2026-12-14", sources: sources[slug] } : undefined;
 }

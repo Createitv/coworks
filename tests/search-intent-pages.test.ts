@@ -10,6 +10,15 @@ const expectedIntentPages = [
   "report-to-slides",
   "google-workspace-connector",
   "microsoft-365-connector",
+  "cowork-vs-claude-code",
+  "download-and-platforms",
+  "cowork-vs-automation-tools",
+  "security-and-enterprise",
+  "usage-limits",
+  "build-custom-plugin",
+  "excel-and-spreadsheets",
+  "pdf-workflows",
+  "mcp-servers-guide",
 ] as const;
 
 test("publishes each priority search intent as a discoverable guide", () => {

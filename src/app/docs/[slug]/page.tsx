@@ -27,6 +27,18 @@ import { MobileSidebar } from "./mobile-sidebar";
 import { BreadcrumbJsonLd, ArticleJsonLd, FAQJsonLd } from "@/components/seo/JsonLd";
 
 const docFaqMap: Record<string, { question: string; answer: string }[]> = {
+  introduction: [
+    {
+      question: "What is Claude Cowork?",
+      answer:
+        "Claude Cowork is Anthropic's multi-step task mode in Claude that turns a written brief and approved local files or workplace connectors into finished deliverables such as spreadsheets, reports, slide decks, or file organization plans.",
+    },
+    {
+      question: "How is Claude Cowork different from Claude Chat and Claude Code?",
+      answer:
+        "Claude Chat handles quick single-turn questions and drafts; Claude Cowork executes multi-step knowledge work across local folders and workplace apps; Claude Code is built for software engineering inside git repositories and terminals.",
+    },
+  ],
   "plans-and-pricing": [
     {
       question: "Is Claude Cowork free?",
@@ -59,6 +71,58 @@ const docFaqMap: Record<string, { question: string; answer: string }[]> = {
       question: "How do I connect local files to Claude Cowork?",
       answer:
         "Create a dedicated folder with copies of your source files, connect that folder from a Claude Desktop session, and approve the requested folder permissions before running a small test brief.",
+    },
+  ],
+  "cowork-vs-claude-code": [
+    {
+      question: "Should I use Claude Cowork or Claude Code?",
+      answer:
+        "Choose by your verification loop: use Claude Cowork for office documents, spreadsheets, workplace connectors, and human-reviewed deliverables; use Claude Code for codebases verified with git diffs, compilers, and automated tests.",
+    },
+    {
+      question: "Can I use Claude Cowork and Claude Code together?",
+      answer:
+        "Yes. Many teams use Claude Cowork to synthesize business context from Drive, Gmail, Slack, and PDFs into a structured brief or CSV, then hand that verified artifact to Claude Code to build scripts or applications.",
+    },
+  ],
+  "download-and-platforms": [
+    {
+      question: "Is there a separate Claude Cowork download for Windows or Mac?",
+      answer:
+        "No. Claude Cowork is built into the official Claude Desktop app (for macOS and Windows) as well as Claude web and mobile where enabled for eligible paid plans. Download Claude Desktop only from claude.com/download.",
+    },
+    {
+      question: "Why can't Claude Cowork read files inside OneDrive or iCloud folders?",
+      answer:
+        "Cloud-synced folders often store online-only placeholder stubs rather than local bytes on disk. Copy your task inputs into a plain local staging folder or mark the folder to always keep files on device.",
+    },
+  ],
+  "cowork-vs-automation-tools": [
+    {
+      question: "Does Claude Cowork replace Make, n8n, or Zapier?",
+      answer:
+        "No. Make, n8n, and Zapier remain faster, cheaper, and more predictable for high-volume deterministic API triggers. Claude Cowork excels at messy, judgment-heavy document and synthesis work; pairing them in a hybrid workflow works best.",
+    },
+  ],
+  "security-and-enterprise": [
+    {
+      question: "Is Claude Cowork safe to use with company files?",
+      answer:
+        "Treat Cowork with least-privilege controls: isolate inputs in a dedicated staging copy folder, test connectors in read-only mode first, require approval before writes or sends, and confirm your Team or Enterprise plan's data terms with IT.",
+    },
+  ],
+  "usage-limits": [
+    {
+      question: "Why does Claude Cowork hit usage limits faster than Claude Chat?",
+      answer:
+        "Each Cowork run performs multiple autonomous planning, file-reading, and connector steps that accumulate context tokens. Staging only needed files, testing on 3-5 samples first, and starting fresh sessions per deliverable significantly reduces token burn.",
+    },
+  ],
+  "mcp-servers-guide": [
+    {
+      question: "How many MCP servers should I connect to Claude Cowork at once?",
+      answer:
+        "Keep at most 2 to 3 relevant MCP servers active per workflow. Enabling too many connectors adds tool schema overhead, lowers tool-selection precision, and widens permission blast radius.",
     },
   ],
   comparison: [
