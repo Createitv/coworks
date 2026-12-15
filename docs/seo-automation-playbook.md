@@ -1,16 +1,20 @@
 # Coworks.dev Twice-Daily SEO Audit & Growth Playbook
 
-This runbook governs the automated twice-daily SEO audit & optimization schedule (`0 9,21 * * *`) for `https://www.coworks.dev` (`/Users/tnt/Documents/Github/100-webs/coworks`).
+This runbook governs the automated twice-daily SEO audit & optimization schedule (`0 3,6 * * *` — 03:00 AM and 06:00 AM) for `https://www.coworks.dev` (`/Users/tnt/Documents/Github/100-webs/coworks`).
 
-## Core Principles (Strict Quality Guardrails)
+## Core Principles (Strict Quality Guardrails — 宁缺毋滥)
 
-1. **Zero thin or spammy programmatic pages.** Never bulk-generate hundreds of low-value pages. Add at most **1–2 deeply researched, original guides** or **2–4 reviewed MCP/plugin records** per cycle, only when backed by real search demand (GSC impressions or competitor gap).
-2. **Original point of view required.** Every guide must include a clear opinion, concrete failure modes, verifiable steps or rubrics, and internal links to hub pages (`/`, `/docs/introduction`, `/docs/setup`, `/docs/plans-and-pricing`, `/library`).
-3. **Every edit must pass verification before push.**
+1. **Zero thin or spammy programmatic pages.** Never bulk-generate low-value pages. If no genuine high-value gap exists in a cycle, optimize existing high-impression/low-CTR pages instead of forcing a new URL. Add at most **1 flagship deep guide** (or **1–2 official/vendor-verified MCP records**) per run.
+2. **Strong, original point of view grounded in official sources.** Every guide must take a clear, honest stance (when to use it, when NOT to use it, real tradeoffs, failure modes, and verifiable rubrics) backed by official Anthropic or vendor documentation—never generic AI filler.
+3. **Rich multimedia depth (有文档 + 有图片 + 有视频).** Whenever publishing or upgrading a flagship guide, pair:
+   - Deep structured documentation (tables, copy-ready briefs, verification checklists, `FAQJsonLd`)
+   - Visual illustrations or diagrams (`public/docs/illustrations/` + `src/lib/doc-illustrations.ts`)
+   - Real, verified YouTube tutorial walkthroughs linked in `src/lib/videos.ts` (never fabricate YouTube IDs)
+4. **Every edit must pass verification before push.**
    - `pnpm library:publish` (whenever `src/data/library/editorial.json` changes)
    - `pnpm test && pnpm exec tsx --test tests/*.test.tsx` (all tests green)
    - `pnpm build` (zero TypeScript or static generation errors)
-4. **Auto-deploy & verify live.** Pushing to `origin main` automatically deploys to `https://www.coworks.dev/` via Vercel (`lingxiaoyao/coworks`).
+5. **Auto-deploy & verify live.** Pushing to `origin main` automatically deploys to `https://www.coworks.dev/` via Vercel (`lingxiaoyao/coworks`).
 
 ## Twice-Daily Execution Checklist
 
