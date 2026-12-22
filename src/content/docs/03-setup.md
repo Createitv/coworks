@@ -13,9 +13,13 @@ answer: "Sign in to Claude with an eligible paid plan and start a Cowork task fr
 
 <h2 id="start">Open Cowork and start a task</h2>
 
-1. Open [Claude](https://claude.ai/) and sign in to the account you intend to use. If your task needs files on your computer, install or open [Claude Desktop](https://claude.com/download).
+1. Sign in at [claude.ai](https://claude.ai/) and open **Home**. Cowork uses your Claude login. If your task needs files on your computer, install or open [Claude Desktop](https://claude.com/download).
 2. Select **Cowork** if your message box offers a mode selector. In the unified Claude experience, start a conversation and describe the task directly.
 3. Specify the inputs, the deliverable, and where it should go. Review any requested permissions before the task proceeds.
+
+## What does “You do not have access to Cowork” mean?
+
+An access error and a missing tab need different checks. Confirm that the account shown in Claude matches the one on your subscription. If you belong to more than one workspace, switch to the one with the paid seat. For Enterprise web access, ask an owner to check the [web and mobile setting](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) before changing plans.
 
 <h2 id="missing-cowork">Why is the Cowork tab missing?</h2>
 

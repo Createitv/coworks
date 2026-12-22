@@ -3,10 +3,10 @@ import Link from "next/link";
 import { WorkflowShowcase } from "./WorkflowShowcase";
 
 const stats = [
-  { icon: Sparkles, label: "Included with Pro ($20/mo) & Max" },
+  { icon: Sparkles, label: "Paid plans from $20/month (monthly billing)" },
   { icon: MonitorSmartphone, label: "macOS, Windows, Web & Mobile" },
   { icon: Layers, label: "53 Guides · 70 Reviewed MCPs · 16 Scenarios" },
-  { icon: CheckCircle2, label: "100% Free & Ad-Free Independent Hub" },
+  { icon: CheckCircle2, label: "Free independent guides" },
 ];
 
 export function HeroSection() {
@@ -27,23 +27,30 @@ export function HeroSection() {
             id="home-title"
             className="mt-6 font-serif text-[clamp(2.6rem,6vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] dark:text-[#faf9f5]"
           >
-            The practical guide behind your best Claude Cowork workflows
+            Claude Cowork Guide
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#141413]/70 sm:text-lg dark:text-[#faf9f5]/70">
-            Give Claude Cowork a clear brief, approved folders, and scoped MCP connectors—then verify
-            every spreadsheet, deck, and report with checkable answer keys.
+            To open Claude Cowork, sign in to{" "}
+            <a href="https://claude.ai/" data-track="home_open_claude" className="underline underline-offset-4">Claude</a>{" "}
+            on a paid plan. Choose Cowork in the message box, or describe your task directly if Chat and Cowork are combined.
+          </p>
+
+          <p className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm underline underline-offset-4">
+            <Link data-track="home_intro_click" href="/docs/introduction">What is Claude Cowork?</Link>
+            <Link data-track="home_pricing_click" href="/docs/plans-and-pricing">Claude Cowork pricing</Link>
+            <Link href="/docs">Browse all guides</Link>
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/docs/setup"
+              data-track="home_setup_click" href="/docs/setup#start"
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#141413] px-6 py-2.5 text-sm font-semibold text-[#faf9f5] transition hover:bg-[#2c2b29] focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-[#faf9f5] dark:text-[#141413] dark:hover:bg-[#e8e6dc]"
             >
-              Start the Setup Guide <ArrowRight className="size-4" aria-hidden="true" />
+              How to Open Claude Cowork <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/library"
+              data-track="home_library_click" href="/library"
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e8e6dc] bg-white px-6 py-2.5 text-sm font-semibold text-[#141413] transition hover:border-[#141413]/35 focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white/15 dark:bg-[#1c1b19] dark:text-[#faf9f5] dark:hover:border-white/40"
             >
               Browse 70 Plugins &amp; MCPs

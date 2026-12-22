@@ -2,11 +2,18 @@ import { publicPageMetadata } from "@/lib/page-metadata";
 import { SimplePage } from "@/components/layout/SimplePage";
 
 const title = "About Coworks.dev";
-const description = "An independent guide to Claude Cowork, with setup instructions and sample workflows.";
+const description = "Learn who maintains Coworks.dev, how to contact us and where to find our independent guides to Claude Cowork.";
 
 export const metadata = publicPageMetadata(title, description, "/about");
 
 const sections = [
+  {
+    heading: "Looking for Claude Cowork?",
+    body: [
+      <>Start with <a href="/docs/introduction" data-track="about_intro_click">What is Claude Cowork?</a> to see how a folder of receipts becomes a spreadsheet you can check.</>,
+      <>Already have an account? <a href="/docs/setup#start">Open Cowork on the web or desktop</a> or <a href="/docs/plans-and-pricing">check which plans include it</a>.</>,
+    ],
+  },
   {
     heading: "Who publishes this site",
     body: [

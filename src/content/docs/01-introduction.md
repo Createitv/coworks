@@ -1,6 +1,6 @@
 ---
-title: "What Is Claude Cowork? Capabilities, Examples & When to Use It (2026)"
-description: "What is Claude Cowork, how it differs from Claude Chat and Claude Code, what files it can deliver, and when to use it—with a reproducible sample workflow."
+title: "What Is Claude Cowork? Examples and How It Works"
+description: "Claude Cowork can turn a folder of receipts into a spreadsheet. See how it works, when to use Chat or Claude Code, and how to check the result."
 keywords:
   - "what is Claude Cowork"
   - "Claude Cowork"
@@ -8,10 +8,12 @@ keywords:
   - "what can Claude Cowork do"
 slug: "introduction"
 order: 1
-answer: "Claude Cowork is Anthropic's multi-step task mode in Claude that turns a written brief and approved files or app connectors into finished deliverables—such as spreadsheets, reports, slides, or organized folders. Use it when a task has multiple steps and a clear output you can verify; skip it for quick one-turn questions or deterministic software engineering."
+answer: "Claude Cowork is a feature of Claude that carries out multi-step tasks using files and apps you authorize. You describe the result you need, Claude works through the steps, and you review the output."
 ---
 
-Most explanations of Claude Cowork treat it like "a smarter chat." That framing misses the real shift. **Claude Cowork is a delegation workflow, not a Q&A box**: you give it a bounded brief, approved files or connectors, and explicit review rules, and it plans and executes the intermediate steps until a deliverable is ready for you to check.
+For example, ask Cowork to create an expense report from a copy of your receipts. Request one row per receipt, a source filename for each row and a separate list of unreadable amounts. Count the rows and exceptions against the original files before approving the total.
+
+Check [which plans include Cowork](/docs/plans-and-pricing) or [open Claude Cowork](/docs/setup#start) to try it.
 
 ## How Claude Cowork differs from Claude Chat and Claude Code
 

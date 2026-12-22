@@ -36,7 +36,7 @@ const coreCapabilities = [
   {
     title: "Formula-First Excel, PDFs & Slides",
     description:
-      "Turn raw invoices, PDFs, and quarterly reports into live-formula .xlsx workbooks and outline-approved .pptx decks with zero silent math errors.",
+      "Turn invoices into spreadsheets and quarterly reports into slides. Check totals against the source files before sharing.",
     href: "/docs/excel-and-spreadsheets",
     icon: FileSpreadsheet,
   },
@@ -197,7 +197,7 @@ const plans = [
   {
     name: "Claude Pro",
     price: "$20",
-    period: "/month ($17 annual)",
+    period: "/month or $200/year",
     badge: "Most Popular",
     highlight: true,
     summary: "Full Claude Cowork access for individuals, local folders, and weekly workflows.",
@@ -211,20 +211,20 @@ const plans = [
     cta: "Check Pro eligibility",
   },
   {
-    name: "Max, Team & Enterprise",
-    price: "$20–$100+",
+    name: "Max & Ultra",
+    price: "$100 / $200",
     period: "/month",
-    badge: "Heavy & Teams",
+    badge: "Individual plans",
     highlight: false,
-    summary: "Max for daily heavy agent runs; Team ($20/seat) & Enterprise for admin governance.",
+    summary: "US monthly prices for Max and Ultra. Compare usage limits before upgrading.",
     items: [
       { included: true, text: "Higher usage windows for large PDF/file batches" },
       { included: true, text: "Scheduled recurring reports & multi-connector runs" },
-      { included: true, text: "Team/Enterprise seat & connector admin controls" },
-      { included: true, text: "Commercial data terms & security rollout guide" },
+      { included: true, text: "Max costs $80 more per month than Pro" },
+      { included: true, text: "Ultra costs $100 more per month than Max" },
     ],
-    href: "/docs/security-and-enterprise",
-    cta: "Read enterprise guide",
+    href: "/docs/plans-and-pricing",
+    cta: "Compare individual and work plans",
   },
 ];
 

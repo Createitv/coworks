@@ -19,7 +19,7 @@ const sections = [
     body: [
       "The guides, templates, and videos are open to visitors without a Coworks.dev account.",
       "Our video watch pages load a YouTube player. YouTube receives information needed to serve the player and applies its own privacy policy.",
-      "We use Vercel to host the website and Vercel Web Analytics to measure visits. Where Google Analytics is enabled, Google receives site usage events and may use cookies or similar identifiers to measure visits.",
+      "We use Vercel to host the website and Vercel Web Analytics to measure visits. We use OmniPanel to measure page views, selected link clicks, performance and errors. It stores an anonymous identifier in your browser. Where Google Analytics is enabled, Google receives site usage events and may use cookies or similar identifiers to measure visits.",
       "If you email us, we use your email address and message to respond to your request.",
     ],
   },

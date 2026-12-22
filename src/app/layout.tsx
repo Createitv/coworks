@@ -2,12 +2,13 @@ import { siteBrand, siteURL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
+import Script from "next/script";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
 
-const siteTitle = "Claude Cowork Guide: Setup, Pricing, Plugins & Workflows (2026)";
+const siteTitle = "Claude Cowork Guide: How to Open It, Pricing & Examples";
 const siteDescription =
-  "Independent guide to Claude Cowork: setup on desktop or web, pricing and plans, plugins & MCP connectors, and reproducible workflows with sample files.";
+  "Learn what Claude Cowork does, how to open it on web or desktop, and which plans include it. Try a guided task with sample files and check your results.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteURL),
@@ -108,6 +109,17 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <GoogleAnalytics gaId={gaId} />
+        <Script
+          id="omnipanel"
+          src="https://api-dash.lingxiaoyao.cn/omnipanel.js"
+          strategy="afterInteractive"
+          data-project-id="web_ebf06cf199d28701"
+          data-api-url="https://api-dash.lingxiaoyao.cn"
+          data-environment={process.env.VERCEL_ENV === "production" ? "production" : "test"}
+          data-app-version={process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || "local"}
+          data-routing="history"
+          data-include-search="false"
+        />
         <Analytics />
       </body>
     </html>

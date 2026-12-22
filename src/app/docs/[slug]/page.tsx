@@ -321,7 +321,11 @@ export default async function DocPage({ params }: PageProps) {
             </div>
 
             <section className="mb-8 rounded-2xl border border-[#e8e6dc] border-l-4 border-l-[#d97757] bg-white p-5 shadow-2xs dark:border-white/10 dark:border-l-[#d97757] dark:bg-[#1c1b19]" aria-labelledby="quick-answer">
-              <h2 id="quick-answer" className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c15f3c] dark:text-[#d97757]">Quick answer</h2>
+              <h2 id="quick-answer" className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c15f3c] dark:text-[#d97757]">
+                {slug === "plans-and-pricing" ? "Is Claude Cowork free?" :
+                  slug === "setup" ? "How do I open Claude Cowork?" :
+                  slug === "introduction" ? "What does Claude Cowork do?" : "Quick answer"}
+              </h2>
               <p className="mt-2 text-base leading-relaxed text-[#141413]/85 dark:text-[#faf9f5]/85">{doc.answer}</p>
               {review && (
                 <div className="mt-4 border-t border-[#e8e6dc] pt-3 text-xs text-[#141413]/65 dark:border-white/10 dark:text-[#faf9f5]/65">

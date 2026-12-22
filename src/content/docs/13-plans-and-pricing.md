@@ -1,6 +1,6 @@
 ---
-title: "Claude Cowork Pricing (2026): Is It Free? Pro, Max & Team Plans"
-description: "Is Claude Cowork free? Compare eligible Claude Pro, Max, Team, and Enterprise plans, desktop vs. web access, and workspace requirements before subscribing."
+title: "Claude Cowork Pricing: Is It Free? Pro Starts at $20/Month"
+description: "Claude Cowork requires a paid plan. Pro costs $20 monthly or $200 a year in the US. Compare Max, Ultra and workplace access before subscribing."
 keywords:
   - "Claude Cowork pricing"
   - "is Claude Cowork free"
@@ -8,10 +8,29 @@ keywords:
   - "Claude Cowork subscription"
 slug: "plans-and-pricing"
 order: 13
-answer: "Claude Cowork is not included on Claude Free — Anthropic lists Cowork for eligible paid Claude plans (Pro, Max, Team, and Enterprise), depending on device and workspace settings. Coworks.dev itself is a free independent guide."
+answer: "Claude Free does not include Cowork. The lowest-priced individual option is Claude Pro at $20 per month or $200 per year in the US. If you use Team or Enterprise, check your workspace access first."
 ---
 
-Anthropic lists Cowork for eligible paid Claude plans. Claude Free has its own chat and tool features. Cowork access depends on your plan, device, and workspace settings. Pricing and platform references checked November 12, 2026. Check the [official pricing page](https://claude.com/pricing) for the current subscription cost in your region and the [availability guide](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) for your plan and device.
+## How much does Claude Cowork cost?
+
+| Individual plan | US monthly price | What you get |
+| --- | --- | --- |
+| Free | $0 | Chat and file creation, without Cowork |
+| Pro | $20 | Cowork for individual tasks and scheduled work |
+| Max | $100 | Five times the Pro usage allowance |
+| Ultra | $200 | A higher allowance for longer tasks |
+
+Paying for Pro annually saves $40 compared with twelve monthly payments. The full $200 is due up front. Check [Anthropic’s prices](https://claude.com/pricing) for local rates. Prices checked December 22, 2026.
+
+## Is Cowork included with Team or Enterprise?
+
+Yes. Team access on web and mobile is in beta. On Enterprise, an owner must enable web and mobile access. See [Anthropic’s availability guide](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) or follow the [steps to open Claude Cowork](/docs/setup#start).
+
+## Can I try a workflow before subscribing?
+
+Use the [receipt audit example](/docs/receipt-audit) to inspect the sample files and expected output for free. Running the task in Cowork requires a paid Claude plan. If your employer already provides access, sign in to that workspace before buying an individual subscription.
+
+## Which plan fits your task?
 
 | What you want to do | What to check before choosing a plan |
 | --- | --- |
