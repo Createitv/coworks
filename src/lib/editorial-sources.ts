@@ -28,8 +28,10 @@ const sources: Record<string, EditorialReview["sources"]> = {
   "plugins-and-connectors": [plugins],
   "google-workspace-connector": [googleWorkspace, plugins],
   "microsoft-365-connector": [microsoft365, plugins],
+  "claude-design": [plugins, availability],
+  "claude-cowork-windows": [availability, platforms],
 };
 
 export function getEditorialReview(slug: string): EditorialReview | undefined {
-  return Object.hasOwn(sources, slug) ? { checkedOn: "2026-12-14", sources: sources[slug] } : undefined;
+  return Object.hasOwn(sources, slug) ? { checkedOn: "2026-12-25", sources: sources[slug] } : undefined;
 }

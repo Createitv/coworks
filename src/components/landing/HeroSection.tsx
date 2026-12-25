@@ -5,7 +5,7 @@ import { WorkflowShowcase } from "./WorkflowShowcase";
 const stats = [
   { icon: Sparkles, label: "Paid plans from $20/month (monthly billing)" },
   { icon: MonitorSmartphone, label: "macOS, Windows, Web & Mobile" },
-  { icon: Layers, label: "53 Guides · 72 Reviewed MCPs · 16 Scenarios" },
+  { icon: Layers, label: "55 Guides · 84 Reviewed MCPs · 16 Scenarios" },
   { icon: CheckCircle2, label: "Free independent guides" },
 ];
 
@@ -53,7 +53,7 @@ export function HeroSection() {
               data-track="home_library_click" href="/library"
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e8e6dc] bg-white px-6 py-2.5 text-sm font-semibold text-[#141413] transition hover:border-[#141413]/35 focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white/15 dark:bg-[#1c1b19] dark:text-[#faf9f5] dark:hover:border-white/40"
             >
-              Browse 72 Plugins &amp; MCPs
+              Browse 84 Plugins &amp; MCPs
             </Link>
           </div>
 

@@ -3129,6 +3129,437 @@
         "n8n MCP server trigger"
       ],
       "publicationStatus": "published"
+    },
+    {
+      "slug": "canva-mcp",
+      "name": "Canva MCP",
+      "summary": "Connect Canva to Claude Cowork to search brand designs, inspect presentation assets, and draft structured slide or social templates with human review.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://www.canva.dev/docs/connect/",
+      "homepage": "https://www.canva.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Vendor-backed Canva Connect and MCP integration pattern for searching and generating Canva assets from Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "OAuth access to Canva designs and folders visible to the connected account"
+      ],
+      "risks": [
+        "Automated edits to shared brand templates can overwrite team assets if not isolated in a draft folder"
+      ],
+      "safeTest": "Search for one existing draft presentation by exact title and list its page count before creating or editing any design.",
+      "categories": [
+        "documents-files",
+        "research-marketing"
+      ],
+      "scenarios": [
+        "report-to-slides",
+        "content-campaign"
+      ],
+      "keywords": [
+        "Canva MCP",
+        "Claude Cowork Canva",
+        "Canva MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "ralph-loop",
+      "name": "Ralph Loop",
+      "summary": "Official iterative verification loop plugin that keeps Claude working against explicit completion criteria and test checks across multi-step tasks.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/ralph-loop",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Listed in Anthropic's official Claude plugin catalog for bounded iterative execution with explicit stop conditions.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Workspace file read/write and command execution within the approved session scope"
+      ],
+      "risks": [
+        "Unbounded loops without a max-iteration cap or clear stop rubric can burn through usage limits quickly"
+      ],
+      "safeTest": "Run a 2-iteration loop on one small test file with an explicit pass/fail check and verify it halts immediately when green.",
+      "categories": [
+        "build-automate",
+        "work-planning"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Ralph Loop Claude",
+        "ralph-loop plugin",
+        "Claude iterative loop"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "claude-security",
+      "name": "Claude Security",
+      "summary": "Official security review plugin for auditing permissions, secret handling, dependency risks, and threat boundaries before shipping changes.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/claude-security",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Published in Anthropic's official plugin catalog for structured security and permission audits.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Read-only access to the target workspace or staging folder being audited"
+      ],
+      "risks": [
+        "Static checklist findings complement—but do not replace—dedicated security scanners or penetration testing"
+      ],
+      "safeTest": "Run a read-only security review against one sample config file containing a dummy placeholder key and verify it flags the pattern.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "legal-contract-review"
+      ],
+      "keywords": [
+        "Claude Security plugin",
+        "claude-security",
+        "Claude security audit"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "agent-sdk-dev",
+      "name": "Agent SDK Dev",
+      "summary": "Official scaffolding and verification plugin for building, testing, and debugging applications on top of the Claude Agent SDK.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/agent-sdk-dev",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Official Anthropic plugin for Claude Agent SDK project setup and verification workflows.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Local repository read/write access inside a dedicated development directory"
+      ],
+      "risks": [
+        "Generated agent tools must enforce least-privilege allowlists before running against production APIs"
+      ],
+      "safeTest": "Scaffold a minimal read-only Agent SDK example in a temporary directory and verify its typecheck passes.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Agent SDK Dev Claude",
+        "agent-sdk-dev plugin",
+        "Claude Agent SDK"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "claude-code-setup",
+      "name": "Claude Code Setup",
+      "summary": "Official onboarding plugin that inspects a repository and recommends tailored CLAUDE.md instructions, hooks, skills, and MCP configurations.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/claude-code-setup",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Official Anthropic setup recommendation plugin designed to bootstrap workspace automation safely.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Read-only repository inspection to detect languages, test commands, and config files"
+      ],
+      "risks": [
+        "Review suggested hooks or MCP entries before enabling them on shared team repositories"
+      ],
+      "safeTest": "Run setup analysis in read-only mode on one repo and confirm it accurately detects your package manager and test script.",
+      "categories": [
+        "build-automate",
+        "work-planning"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Claude Code Setup plugin",
+        "claude-code-setup",
+        "Claude workspace setup"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "commit-commands",
+      "name": "Commit Commands",
+      "summary": "Official git workflow plugin providing structured slash commands for clean commits, branch push checks, and pull request summaries.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/commit-commands",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Official Anthropic plugin for standardized git commit and pull request workflows.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Local git status, diff, commit, and optional remote push permissions"
+      ],
+      "risks": [
+        "Auto-committing without reviewing staged files can accidentally include secrets or unrelated local changes"
+      ],
+      "safeTest": "Run a commit-message dry run on one staged README tweak and inspect `git diff --cached` before confirming.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Commit Commands Claude",
+        "commit-commands plugin",
+        "Claude git commit workflow"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "plugin-dev",
+      "name": "Plugin Dev",
+      "summary": "Official authoring toolkit for creating, validating, and packaging custom Claude Cowork and Claude Code plugins, skills, and slash commands.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/plugin-dev",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "cowork",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Official Anthropic toolkit for authoring and validating custom plugin manifests and skills.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Read/write access to your local custom plugin project folder"
+      ],
+      "risks": [
+        "Misconfigured plugin manifests or overly broad tool permissions can fail workspace policy checks"
+      ],
+      "safeTest": "Generate one minimal read-only skill manifest in a scratch folder and validate its schema structure.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Plugin Dev Claude",
+        "plugin-dev",
+        "build Claude Cowork plugin"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "hookify",
+      "name": "Hookify",
+      "summary": "Official rule-builder plugin that converts recurring mistakes into deterministic pre-tool or post-tool guardrail hooks.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/hookify",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Official Anthropic plugin for authoring lightweight guardrail hooks from plain-English rules.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Read/write access to workspace hook configuration files"
+      ],
+      "risks": [
+        "Overly strict hook matchers can block legitimate commands until refined"
+      ],
+      "safeTest": "Create one warning-only hook that alerts when editing `.env` files and confirm it triggers without blocking normal edits.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Hookify Claude",
+        "Claude hooks plugin",
+        "hookify"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "mcp-tunnels",
+      "name": "MCP Tunnels",
+      "summary": "Official helper for exposing local development MCP servers securely to remote Claude web or mobile sessions during testing.",
+      "type": "mcp",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/mcp-tunnels",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Listed in Anthropic's official plugin catalog for authenticated remote MCP testing.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Temporary network tunnel to a local MCP server port with authentication enabled"
+      ],
+      "risks": [
+        "Leaving an unauthenticated tunnel open can expose local files or internal APIs to the public internet"
+      ],
+      "safeTest": "Tunnel a single read-only mock MCP endpoint, verify authentication rejects unauthorized requests, and close the tunnel immediately after testing.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "MCP Tunnels Claude",
+        "mcp-tunnels",
+        "remote MCP server tunnel"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "serena",
+      "name": "Serena",
+      "summary": "Semantic code retrieval and symbol-level editing MCP plugin that lets Claude navigate large repositories without loading entire files.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://github.com/oraios/serena",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Listed in the official Claude plugin ecosystem for language-server-backed symbol search and targeted edits.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Local language server indexing and file access inside the selected repository"
+      ],
+      "risks": [
+        "Symbol-level edits still require running the project's full compiler and test suite afterward"
+      ],
+      "safeTest": "Run a read-only symbol lookup for one exported function in a test repo and verify the exact file and line match.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Serena MCP",
+        "Serena Claude plugin",
+        "semantic code MCP"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "greptile",
+      "name": "Greptile",
+      "summary": "Partner codebase intelligence and PR review plugin that indexes repositories for architectural Q&A and automated review checks.",
+      "type": "plugin",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://www.greptile.com/docs",
+      "homepage": "https://www.greptile.com/",
+      "compatibility": [
+        "claude-code",
+        "cowork"
+      ],
+      "compatibilityEvidence": "Listed as an official partner plugin for indexed codebase search and PR review in Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Scoped Greptile API token with read access to approved repositories"
+      ],
+      "risks": [
+        "Ensure private repositories are approved by your organization before indexing with third-party services"
+      ],
+      "safeTest": "Query one public or test repository for where authentication middleware is defined and verify the cited file path.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Greptile Claude plugin",
+        "Greptile MCP",
+        "AI code review plugin"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "code-modernization",
+      "name": "Code Modernization",
+      "summary": "Official guided migration plugin for upgrading legacy frameworks, deprecations, and dependency versions in small, test-verified batches.",
+      "type": "plugin",
+      "sourceClass": "anthropic",
+      "sourceRepository": "anthropics/claude-plugins-official",
+      "sourcePath": "plugins/code-modernization",
+      "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
+      "compatibility": [
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Official Anthropic plugin for incremental codebase modernization and migration checklists.",
+      "verificationStatus": "verified",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Local git branch access and test runner execution inside the target repository"
+      ],
+      "risks": [
+        "Large multi-file upgrades without an automated test suite can introduce silent runtime regressions"
+      ],
+      "safeTest": "Audit one single module for deprecated API usage in read-only mode and generate a step-by-step migration checklist before editing files.",
+      "categories": [
+        "build-automate"
+      ],
+      "scenarios": [
+        "product-triage"
+      ],
+      "keywords": [
+        "Code Modernization Claude",
+        "code-modernization plugin",
+        "legacy code upgrade Claude"
+      ],
+      "publicationStatus": "published"
     }
   ]
 }

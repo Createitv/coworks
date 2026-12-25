@@ -62,7 +62,7 @@ export default async function VideoPage({ params }: Props) {
         <span aria-hidden="true">/</span>
         <Link href={`/videos#${section.id}`} className="underline underline-offset-4">{section.label}</Link>
       </nav>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{video.title}</h1>
+      <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">{video.title}</h1>
       <div className="relative mt-4 aspect-video overflow-hidden rounded-2xl bg-black">
         <iframe
           className="absolute inset-0 block h-full w-full"
@@ -77,44 +77,44 @@ export default async function VideoPage({ params }: Props) {
       </div>
       <div className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
         <p className="opacity-75">{video.publisher} · {video.kind === "official" ? "Official" : "Community"} · {videoRuntime(video.duration)} · <time dateTime={video.published}>{published}</time>{video.language === "pt" ? " · Portuguese audio" : ""}</p>
-        <a href={videoSource(video)} className="font-semibold underline underline-offset-4">Watch on YouTube</a>
+        <a href={videoSource(video)} data-track="video_youtube_outbound" className="font-semibold text-[#c15f3c] underline underline-offset-4 dark:text-[#f0a58b]">Watch on YouTube</a>
       </div>
       <p className="mt-5 max-w-3xl text-lg leading-relaxed opacity-80">{video.description}</p>
-      <p className="mt-2 text-sm"><a href={`/knowledge/video-${video.slug}.md`} rel="nofollow" className="underline underline-offset-4">Read these video notes as Markdown</a></p>
-      <div className="mt-8 grid gap-8 border-t border-current/15 pt-7 md:grid-cols-[minmax(0,1fr)_minmax(13rem,0.42fr)]">
+      <p className="mt-2 text-sm"><a href={`/knowledge/video-${video.slug}.md`} rel="nofollow" data-track="video_markdown_click" className="underline underline-offset-4">Read these video notes as Markdown</a></p>
+      <div className="mt-8 grid gap-8 border-t border-[#e8e6dc] pt-7 dark:border-white/15 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.42fr)]">
         <div className="space-y-7">
-          <section>
-            <h2 className="text-xl font-semibold">What to look for</h2>
+          <section className="rounded-2xl border border-[#e8e6dc] bg-white p-5 dark:border-white/10 dark:bg-[#1c1b19]">
+            <h2 className="font-serif text-xl font-semibold">What to look for</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">{video.takeaways.map((point) => <li key={point}>{point}</li>)}</ul>
           </section>
           {chapters.length > 0 && (
-            <section>
-              <h2 className="text-xl font-semibold">Video chapters</h2>
+            <section className="rounded-2xl border border-[#e8e6dc] bg-white p-5 dark:border-white/10 dark:bg-[#1c1b19]">
+              <h2 className="font-serif text-xl font-semibold">Video chapters</h2>
               <p className="mt-1 text-sm opacity-75">Open a timestamp on YouTube.</p>
-              <ol className="mt-3 divide-y divide-current/15 border-y border-current/15">
+              <ol className="mt-3 divide-y divide-[#e8e6dc] border-y border-[#e8e6dc] dark:divide-white/10 dark:border-white/10">
                 {chapters.map((chapter) => (
                   <li key={chapter.seconds}>
-                    <a className="flex gap-3 py-2 underline-offset-4 hover:underline" href={`${videoSource(video)}&t=${chapter.seconds}s`}>
-                      <span className="min-w-12 tabular-nums font-semibold">{videoRuntime(chapter.seconds)}</span>{chapter.label}
+                    <a className="flex gap-3 py-2 underline-offset-4 hover:underline" data-track="video_chapter_click" href={`${videoSource(video)}&t=${chapter.seconds}s`}>
+                      <span className="min-w-12 tabular-nums font-semibold text-[#c15f3c] dark:text-[#f0a58b]">{videoRuntime(chapter.seconds)}</span>{chapter.label}
                     </a>
                   </li>
                 ))}
               </ol>
             </section>
           )}
-          <section className="rounded-2xl border border-[#c08b2d]/45 bg-[#f7d793]/15 p-5">
-            <h2 className="text-xl font-semibold">Try it after watching</h2>
+          <section className="rounded-2xl border border-[#e8e6dc] border-l-4 border-l-[#d97757] bg-white p-5 dark:border-white/10 dark:border-l-[#d97757] dark:bg-[#1c1b19]">
+            <h2 className="font-serif text-xl font-semibold">Try it after watching</h2>
             <p className="mt-2 leading-relaxed">{video.exercise}</p>
           </section>
         </div>
         <aside className="space-y-6">
-          <section>
-            <h2 className="font-semibold">Follow the written guides</h2>
-            <ul className="mt-2 space-y-2">{video.docs.map((doc) => <li key={doc.href}><Link href={doc.href} className="underline underline-offset-4">{doc.label}</Link></li>)}</ul>
+          <section className="rounded-2xl border border-[#e8e6dc] bg-white p-5 dark:border-white/10 dark:bg-[#1c1b19]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c15f3c] dark:text-[#d97757]">Follow the written guides</h2>
+            <ul className="mt-3 space-y-2 text-sm">{video.docs.map((doc) => <li key={doc.href}><Link href={doc.href} data-track="video_related_doc" className="underline underline-offset-4 hover:text-[#c15f3c]">{doc.label}</Link></li>)}</ul>
           </section>
-          <section>
-            <h2 className="font-semibold">More videos</h2>
-            <ul className="mt-2 space-y-2">{related.map((entry) => <li key={entry.slug}><Link href={videoPath(entry)} className="underline underline-offset-4">{entry.title}</Link></li>)}</ul>
+          <section className="rounded-2xl border border-[#e8e6dc] bg-white p-5 dark:border-white/10 dark:bg-[#1c1b19]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c15f3c] dark:text-[#d97757]">More videos</h2>
+            <ul className="mt-3 space-y-2 text-sm">{related.map((entry) => <li key={entry.slug}><Link href={videoPath(entry)} data-track="video_related_video" className="underline underline-offset-4 hover:text-[#c15f3c]">{entry.title}</Link></li>)}</ul>
           </section>
         </aside>
       </div>

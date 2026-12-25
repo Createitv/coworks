@@ -68,6 +68,16 @@ const docHowToMap: Record<string, { name: string; description: string; steps: { 
       { name: "Run a narrow read-only test", text: "Test the plugin against one known document or synthetic sample and verify citations before granting write access." },
     ],
   },
+  "claude-cowork-windows": {
+    name: "How to Install and Set Up Claude Cowork on Windows",
+    description: "Download Claude Desktop for Windows, configure a local non-OneDrive staging folder, and run a safe verification task.",
+    steps: [
+      { name: "Download Claude Desktop for Windows", text: "Install or update the official Claude Desktop app from claude.com/download." },
+      { name: "Sign in with a paid Claude plan", text: "Sign in to your Claude Pro, Max, Team, or Enterprise workspace." },
+      { name: "Create a local non-OneDrive staging folder", text: "Copy 3–5 test files into C:\\Cowork-Staging so OneDrive cloud-only stubs do not block local reads." },
+      { name: "Run a read-only folder verification", text: "Connect the staging folder in Claude Desktop and ask Cowork to list filenames and sizes before editing anything." },
+    ],
+  },
 };
 
 const docFaqMap: Record<string, { question: string; answer: string }[]> = {
@@ -215,6 +225,30 @@ const docFaqMap: Record<string, { question: string; answer: string }[]> = {
       question: "Why can't Claude Cowork read files in my local folder?",
       answer:
         "Confirm Claude Desktop is open, the folder is explicitly connected in the current session, and the files are stored locally on disk rather than as online-only iCloud or OneDrive placeholders.",
+    },
+  ],
+  "claude-design": [
+    {
+      question: "What is Claude Design in Claude Cowork?",
+      answer:
+        "Claude Design is Anthropic Labs' text-to-prototype capability inside Claude Cowork that turns written briefs, brand tokens, and reference screenshots into clickable HTML/CSS prototypes for rapid stakeholder alignment.",
+    },
+    {
+      question: "Does Claude Design replace Figma or Canva?",
+      answer:
+        "No. Claude Design is fastest for zero-to-one layout exploration and interactive PRD prototypes, while Figma remains best for multi-designer vector design systems and Canva excels at brand-locked marketing templates.",
+    },
+  ],
+  "claude-cowork-windows": [
+    {
+      question: "Does Claude Cowork work on Windows 11 and Windows 10?",
+      answer:
+        "Yes. Claude Cowork runs on Windows inside the official Claude Desktop app (download from claude.com/download) as well as Claude on the web for eligible paid plans (Pro, Max, Team, and Enterprise).",
+    },
+    {
+      question: "Why can't Claude Cowork read my Windows Documents or OneDrive files?",
+      answer:
+        "Windows OneDrive Files On-Demand replaces older files with 0-byte cloud placeholders. Copy your task files into a plain local folder like C:\\Cowork-Staging or mark the OneDrive folder to Always keep on this device.",
     },
   ],
   comparison: [

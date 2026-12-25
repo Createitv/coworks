@@ -10,8 +10,8 @@ export const guideNavigation: NavItem[] = [
   {
     label: "More",
     links: [
-      { label: "All documentation (53)", href: "/docs", hint: "Browse the complete written handbook." },
-      { label: "Plugin & MCP library (72)", href: "/library", hint: "Find reviewed tools by task and compatibility." },
+      { label: "All documentation (55)", href: "/docs", hint: "Browse the complete written handbook." },
+      { label: "Plugin & MCP library (84)", href: "/library", hint: "Find reviewed tools by task and compatibility." },
       { label: "Prompt templates", href: "/docs/templates", hint: "Search and copy ready-to-run task briefs." },
       { label: "Workflows & use cases", href: "/docs/use-cases", hint: "Step-by-step tasks with verifiable outputs." },
       { label: "Official plugin directory", href: "/docs/plugin-directory", hint: "Role-based official plugins and starter tests." },

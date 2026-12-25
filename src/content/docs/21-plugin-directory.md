@@ -49,4 +49,4 @@ On Team and Enterprise plans, workspace owners can govern which plugins and priv
 2. Inspect the instructions, commands, and connector settings. A plugin bundles capabilities; the account used to connect an app still determines access.
 3. Run one task in a test workspace and compare its output against an expected result. Expand the scope only after that passes.
 
-Browse all 72 reviewed plugins, skills, and MCP servers in the [Coworks.dev Resource Library](/library), or follow [Anthropic’s plugin setup guidance](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) and our [connector checklist](/docs/connector-checklist) for read-only validation.
+Browse all 84 reviewed plugins, skills, and MCP servers in the [Coworks.dev Resource Library](/library), read our dedicated [Claude Design guide](/docs/claude-design), or follow [Anthropic’s plugin setup guidance](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) and our [connector checklist](/docs/connector-checklist) for read-only validation.
