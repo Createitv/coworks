@@ -1,14 +1,31 @@
 ---
-title: "Claude Cowork Plugin Directory: Official Sources and Starter Tasks"
-description: "Find official Claude Cowork knowledge-work plugins by role, inspect their source, and try a small task before granting app access."
+title: "Claude Cowork Plugin Directory (2026): Official Plugins, Claude Design & Starter Tasks"
+description: "Browse all official Claude Cowork plugins—including Claude Design, Knowledge Work, Financial Services, HR, Engineering, and Partner plugins—with starter tests."
+keywords:
+  - "Claude Cowork plugins"
+  - "Claude Cowork plugin directory"
+  - "Claude Design plugin"
+  - "official Claude plugins 2026"
 slug: "plugin-directory"
 order: 21
-answer: "Start from Anthropic’s plugin marketplace or source repository. Choose the plugin for a task you can verify, inspect its instructions and tool connections, and test it with synthetic data before connecting a real workspace."
+answer: "Start from Anthropic’s official plugin marketplace or knowledge-work repository. Pick the plugin that matches a verifiable deliverable—such as Productivity, Finance, Legal, HR, Engineering, or Claude Design—inspect its connectors, and run a synthetic starter test before connecting a live workspace."
 ---
 
-## Choose a plugin by the result you need
+## Featured 2026 plugin groups
 
-This is a curated selection from Anthropic’s [knowledge-work plugin repository](https://github.com/anthropics/knowledge-work-plugins), checked November 12, 2026. Source availability does not establish what your organization permits you to install or connect.
+Anthropic organizes Cowork plugins around domain packages that bundle reusable **skills**, **slash commands**, and **connectors** into one installable unit:
+
+| Plugin group | Representative plugins | Best first verifiable deliverable |
+| --- | --- | --- |
+| **Design & Prototyping** | **Claude Design** (Anthropic Labs text-to-prototype) | Generate a single landing-page wireframe or interactive HTML prototype from a written product brief |
+| **Core Knowledge Work** | Productivity, Enterprise Search, Marketing, Sales, Product Management, Customer Support | Turn 3 mock notes into a cited action table or account brief |
+| **Financial Services & Legal** | Finance, Financial Analysis, Legal clause review | Reconcile two synthetic tables with live formulas or flag missing contract clauses |
+| **HR & Engineering** | Human Resources, Engineering, Design | Screen 3 anonymized resumes against a rubric or summarize a test PR/incident log |
+| **Partner & Ecosystem** | Workspace connectors (Google Workspace, Microsoft 365, Slack, Linear, Jira, HubSpot) | Read one known record by exact title and date before enabling write actions |
+
+## Official Knowledge Work Plugins (with starter tests)
+
+This curated selection comes from Anthropic’s [knowledge-work plugin repository](https://github.com/anthropics/knowledge-work-plugins). Source availability does not establish what your organization permits you to install or connect.
 
 | Plugin source | First task | What to check |
 | --- | --- | --- |
@@ -22,10 +39,14 @@ This is a curated selection from Anthropic’s [knowledge-work plugin repository
 | [Finance](https://github.com/anthropics/knowledge-work-plugins/tree/main/finance) | Reconcile two toy tables | Confirm differences and currency using source rows |
 | [Legal](https://github.com/anthropics/knowledge-work-plugins/tree/main/legal) | Locate clauses in a fictional agreement | Check exact clauses against the source and route for review |
 
+## Enterprise plugin management
+
+On Team and Enterprise plans, workspace owners can govern which plugins and private marketplaces are enabled for each group. Before rolling out a plugin across a department, confirm connector scopes, data retention policy, and whether write actions require per-run user approval (see [security and enterprise controls](/docs/security-and-enterprise)).
+
 ## Review access before you install
 
-1. Open the [official marketplace](https://claude.com/plugins) and check what your workspace allows.
+1. Open the [official marketplace](https://claude.com/plugins) (or **Customize -> Plugins -> Discover** inside Claude) and check what your workspace allows.
 2. Inspect the instructions, commands, and connector settings. A plugin bundles capabilities; the account used to connect an app still determines access.
 3. Run one task in a test workspace and compare its output against an expected result. Expand the scope only after that passes.
 
-Follow [Anthropic’s plugin setup guidance](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) or the [Coworks connector checklist](/docs/connector-checklist) for read-only validation.
+Browse all 72 reviewed plugins, skills, and MCP servers in the [Coworks.dev Resource Library](/library), or follow [Anthropic’s plugin setup guidance](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) and our [connector checklist](/docs/connector-checklist) for read-only validation.

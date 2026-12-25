@@ -33,7 +33,7 @@ export function GuideLinks({ mobile = false, onNavigate }: { mobile?: boolean; o
       {guideNavigation.map((item) => "href" in item ? (
         <Link key={item.label} href={item.href} onClick={onNavigate}
           aria-current={pathname === item.href ? "page" : undefined}
-          className={`${control} ${pathname.startsWith("/videos") ? "bg-[#f7d793]/30 dark:bg-[#f7d793]/15" : ""}`}>
+          className={`${control} ${pathname === item.href || (item.href === "/videos" && pathname.startsWith("/videos")) ? "bg-[#d97757]/12 text-[#a84927] dark:bg-[#d97757]/20 dark:text-[#f0a58b]" : ""}`}>
           {item.label}
         </Link>
       ) : (

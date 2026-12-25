@@ -78,7 +78,7 @@ const ecosystemLayers = [
     description:
       "Role-ready packages combining skills, commands, and connectors across Finance, Marketing, Sales, Legal, HR, and Engineering.",
     href: "/library",
-    linkText: "Explore all 70 reviewed tools",
+    linkText: "Explore all 72 reviewed tools",
     icon: Cpu,
   },
 ];
@@ -230,7 +230,7 @@ const plans = [
 
 const directoryCards = [
   { title: "53 Written Guides", description: "Setup, pricing, comparisons, Excel, PDF, slides & security", href: "/docs", icon: BookOpen },
-  { title: "70 Plugins & MCPs", description: "Reviewed compatibility, permissions, risks & safe tests", href: "/library", icon: Plug },
+  { title: "72 Plugins & MCPs", description: "Reviewed compatibility, permissions, risks & safe tests", href: "/library", icon: Plug },
   { title: "28 Video Walkthroughs", description: "Curated official and community tutorials", href: "/videos", icon: Play },
   { title: "Search All Resources", description: "Filter guides, templates, MCPs, scenarios & videos", href: "/resources", icon: Search },
 ];
@@ -331,7 +331,7 @@ export function HomeGuide() {
                 id="ecosystem-title"
                 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#141413] sm:text-4xl dark:text-[#faf9f5]"
               >
-                Customize Cowork with 70 reviewed tools
+                Customize Cowork with 72 reviewed tools
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#141413]/70 dark:text-[#faf9f5]/70">
                 Unlike unverified skill dumps, every listing in our library documents official provenance, permission scopes, risks, and a read-only safe first test.

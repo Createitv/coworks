@@ -16,5 +16,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function LibraryResourcePage({ params }: { params: Promise<{ slug: string }> }) {
   const resource = getLibraryResource((await params).slug);
   if (!resource) notFound();
-  return <ResourceShell><LibraryResourceJsonLd resource={resource} /><ResourceDetail resource={resource} /></ResourceShell>;
+  const categorySet = new Set(resource.categories);
+  const relatedResources = getPublishedResources()
+    .filter((candidate) => candidate.slug !== resource.slug)
+    .sort((a, b) => {
+      const aOverlap = a.categories.filter((c) => categorySet.has(c)).length + (a.type === resource.type ? 1 : 0);
+      const bOverlap = b.categories.filter((c) => categorySet.has(c)).length + (b.type === resource.type ? 1 : 0);
+      return bOverlap - aOverlap;
+    })
+    .slice(0, 6);
+  return (
+    <ResourceShell>
+      <LibraryResourceJsonLd resource={resource} />
+      <ResourceDetail resource={resource} relatedResources={relatedResources} />
+    </ResourceShell>
+  );
 }

@@ -82,7 +82,7 @@ Step 1 (Read-only verification):
       { label: "Connector scope", status: "3 / 3 read-only smoke tests passed" },
       { label: "Token hygiene", status: "Disabled 6 idle connectors → 54% lower context load" },
       { label: "Write safety", status: "Zero CRM or wiki mutations until human approval" },
-      { label: "Catalog reference", status: "70 reviewed MCPs with permissions & risks" },
+      { label: "Catalog reference", status: "72 reviewed MCPs with permissions & risks" },
     ],
     href: "/docs/mcp-servers-guide",
     cta: "Read MCP servers guide",

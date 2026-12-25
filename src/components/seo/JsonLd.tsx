@@ -168,6 +168,41 @@ export function FAQJsonLd({ items }: { items: FAQItem[] }) {
   );
 }
 
+interface HowToStep {
+  name: string;
+  text: string;
+}
+
+export function HowToJsonLd({
+  name,
+  description,
+  steps,
+}: {
+  name: string;
+  description: string;
+  steps: HowToStep[];
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: safeJson(schema) }}
+    />
+  );
+}
+
 export function SoftwareApplicationJsonLd() {
   const schema = {
     "@context": "https://schema.org",

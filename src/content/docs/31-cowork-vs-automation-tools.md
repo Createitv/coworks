@@ -44,4 +44,19 @@ Instead of forcing one tool to do everything, split the pipeline:
 1. **Use Make / n8n / Zapier** to collect and stage inputs reliably (e.g., save incoming email attachments to one Google Drive folder or export weekly CRM records to a fixed sheet).
 2. **Use Claude Cowork** to read that clean staging folder, apply judgment, flag anomalies, and produce a cited weekly report or draft deck for human approval.
 
+### 3 proven Claude Cowork + Make / n8n hybrid recipes
+
+| Workflow | Make / n8n handles (deterministic) | Claude Cowork handles (judgment) | Verification check |
+| --- | --- | --- | --- |
+| **Invoice & receipt close** | Watch billing inbox -> save PDF attachments into `/2026-12-invoices/` | Extract vendor, date, currency, tax; flag duplicates into a 3-tab Excel workbook | Compare `Checks` tab total against bank statement |
+| **Weekly executive status** | Export closed Jira/Linear tickets & HubSpot deals to one CSV every Friday 08:00 | Synthesize blockers, risks, and client-facing summary with source links | Confirm every blocker links to an actual ticket ID |
+| **Lead & RFP triage** | Capture inbound form + attached RFP PDF -> create a per-lead folder | Score fit against your rubric, list missing requirements, draft reply email | Human reviews pricing/scope claims before sending |
+
+```text
+Read only the staged CSV and PDF files in ~/Cowork-Staging/weekly-ops/.
+1. Summarize completed items vs. open blockers with exact source filenames.
+2. Flag any missing owner, due date, or conflicting number as NEEDS_CHECK.
+3. Save the draft brief as weekly-status.md and do not send any email or Slack message.
+```
+
 Test this split on a small recurring workflow first—start with our [weekly status report guide](/docs/weekly-report) and [Google Workspace connector checklist](/docs/google-workspace-connector).

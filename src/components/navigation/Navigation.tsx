@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { GuideLinks } from "./GuideLinks";
 
@@ -45,7 +45,15 @@ export function Navigation() {
           <GuideLinks />
         </div>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <Link
+            href="/library"
+            data-track="nav_find_resources"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#d97757] px-3.5 text-xs font-semibold text-[#faf9f5] transition hover:bg-[#c15f3c]"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            Find resources
+          </Link>
           <button
             onClick={onToggleTheme}
             className="flex h-9 items-center gap-1.5 rounded-full border border-[#e8e6dc] bg-white/70 px-3 text-xs font-semibold text-[#141413] transition hover:border-[#141413]/35 dark:border-white/15 dark:bg-white/5 dark:text-[#faf9f5] dark:hover:border-white/40"
@@ -61,12 +69,6 @@ export function Navigation() {
               </>
             )}
           </button>
-          <Link
-            href="/docs/setup"
-            className="inline-flex h-9 items-center rounded-full bg-[#141413] px-4 text-xs font-semibold text-[#faf9f5] transition hover:bg-[#2c2b29] dark:bg-[#faf9f5] dark:text-[#141413] dark:hover:bg-[#e8e6dc]"
-          >
-            Get started
-          </Link>
         </div>
 
         <button

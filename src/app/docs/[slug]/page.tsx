@@ -25,7 +25,50 @@ import { getDocBySlug, getAllDocs, getDocSlugs } from "@/lib/markdown";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileSidebar } from "./mobile-sidebar";
-import { BreadcrumbJsonLd, ArticleJsonLd, FAQJsonLd } from "@/components/seo/JsonLd";
+import { DocCodeCopy } from "./doc-code-copy";
+import { PricingComparisonCards } from "@/components/docs/PricingComparisonCards";
+import { BreadcrumbJsonLd, ArticleJsonLd, FAQJsonLd, HowToJsonLd } from "@/components/seo/JsonLd";
+
+const docHowToMap: Record<string, { name: string; description: string; steps: { name: string; text: string }[] }> = {
+  setup: {
+    name: "How to Open and Set Up Claude Cowork",
+    description: "Sign in with an eligible paid Claude plan, open Cowork on web or Claude Desktop, and run your first verified local folder task.",
+    steps: [
+      { name: "Verify an eligible paid Claude plan", text: "Confirm your account is on Claude Pro ($20/month), Max, Team, or Enterprise. Claude Free does not include Cowork." },
+      { name: "Sign in to Claude web or Claude Desktop", text: "Open claude.ai for cloud tasks or install Claude Desktop from claude.com/download when your workflow needs local folders." },
+      { name: "Start a Cowork task", text: "Select Cowork in the message box, or describe your multi-step deliverable directly if your account uses the unified Claude interface." },
+      { name: "Connect a dedicated staging folder", text: "Copy 3–5 sample files into a plain local folder, connect it in Claude Desktop, and review requested permissions before running." },
+    ],
+  },
+  "google-workspace-connector": {
+    name: "How to Connect Google Workspace to Claude Cowork",
+    description: "Connect Gmail, Google Drive, and Google Calendar to Claude Cowork and verify read-only access before enabling write actions.",
+    steps: [
+      { name: "Open Connectors in Customize", text: "In Claude, navigate to Customize -> Connectors and select Gmail, Google Drive, or Google Calendar." },
+      { name: "Authenticate the intended Google account", text: "Sign in to the right personal or work Google account and review requested scopes." },
+      { name: "Confirm admin approval for work accounts", text: "For Team or Enterprise workspaces, verify that both the Google Workspace admin and Claude workspace owner approved the connector." },
+      { name: "Run a read-only verification query", text: "Ask Claude to locate one known email, event, or Drive document by exact title before enabling drafts or edits." },
+    ],
+  },
+  "microsoft-365-connector": {
+    name: "How to Connect Microsoft 365 to Claude Cowork",
+    description: "Set up Outlook, OneDrive, SharePoint, Calendar, and Teams in Claude Cowork with personal or Microsoft Entra approval.",
+    steps: [
+      { name: "Open Customize -> Connectors", text: "Select Microsoft 365 inside Claude's connector settings and choose personal or work/school account." },
+      { name: "Complete Microsoft Entra and workspace consent", text: "For work accounts, confirm Microsoft Entra admin consent and Claude organization connector enablement." },
+      { name: "Test one known read-only record", text: "Verify one known Outlook message, OneDrive file, or Teams channel post before approving write actions." },
+    ],
+  },
+  "plugins-and-connectors": {
+    name: "How to Install and Verify a Claude Cowork Plugin",
+    description: "Inspect permissions, install a plugin from Customize -> Plugins, and test it safely on a read-only sample.",
+    steps: [
+      { name: "Open Customize -> Plugins -> Discover", text: "Open Claude's Customize panel and browse official or workspace-approved plugins." },
+      { name: "Inspect bundled skills and connectors", text: "Review what skills, commands, and external account permissions the plugin requests before clicking Add." },
+      { name: "Run a narrow read-only test", text: "Test the plugin against one known document or synthetic sample and verify citations before granting write access." },
+    ],
+  },
+};
 
 const docFaqMap: Record<string, { question: string; answer: string }[]> = {
   introduction: [
@@ -276,6 +319,9 @@ export default async function DocPage({ params }: PageProps) {
   ];
 
   const faqItems = docFaqMap[slug];
+  const howTo = docHowToMap[slug];
+  const docBySlug = new Map(allDocs.map((item) => [item.slug, item]));
+  const readingMinutes = Math.max(2, Math.round(doc.content.trim().split(/\s+/).length / 210));
 
   return (
     <>
@@ -289,6 +335,8 @@ export default async function DocPage({ params }: PageProps) {
         url={`${siteURL}/docs/${slug}`}
       />
       {faqItems && <FAQJsonLd items={faqItems} />}
+      {howTo && <HowToJsonLd name={howTo.name} description={howTo.description} steps={howTo.steps} />}
+      <DocCodeCopy />
       <div className="min-h-screen bg-[#faf9f5] text-[#141413] dark:bg-[#141413] dark:text-[#faf9f5]">
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-[#e8e6dc] bg-[#faf9f5]/92 backdrop-blur-md dark:border-white/10 dark:bg-[#141413]/90">
@@ -308,6 +356,24 @@ export default async function DocPage({ params }: PageProps) {
 
           <div className="flex items-center gap-4">
             <Link
+              href="/docs/introduction"
+              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] md:inline"
+            >
+              What is Cowork
+            </Link>
+            <Link
+              href="/docs/plans-and-pricing"
+              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] md:inline"
+            >
+              Pricing
+            </Link>
+            <Link
+              href="/docs/setup"
+              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] md:inline"
+            >
+              Setup
+            </Link>
+            <Link
               href="/docs"
               className="hidden items-center gap-1 text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] sm:flex"
             >
@@ -315,13 +381,14 @@ export default async function DocPage({ params }: PageProps) {
             </Link>
             <Link
               href="/library"
-              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] sm:inline"
+              data-track="doc_header_library"
+              className="hidden rounded-full bg-[#d97757] px-3 py-1 text-xs font-semibold text-[#faf9f5] transition hover:bg-[#c15f3c] sm:inline-flex"
             >
-              Library
+              Find resources
             </Link>
             <Link
               href="/videos"
-              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] sm:inline"
+              className="hidden text-sm font-medium text-[#141413]/70 hover:text-[#141413] dark:text-[#faf9f5]/70 dark:hover:text-[#faf9f5] lg:inline"
             >
               Videos
             </Link>
@@ -331,42 +398,69 @@ export default async function DocPage({ params }: PageProps) {
       </header>
 
       <div className="mx-auto max-w-7xl lg:flex">
-        {/* Sidebar */}
+        {/* Sidebar grouped by section to reduce clutter & link dilution */}
         <aside className="hidden w-72 shrink-0 border-r border-[#e8e6dc] bg-white/75 dark:border-white/10 dark:bg-[#191816] lg:block">
-          <nav className="sticky top-16 max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto p-4">
-            <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#141413]/50 dark:text-[#faf9f5]/50">
-              Claude Cowork Guides ({allDocs.length})
+          <nav aria-label="Guide sections" className="sticky top-16 max-h-[calc(100dvh-4rem)] space-y-2 overflow-y-auto p-4">
+            <p className="mb-2 px-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#141413]/50 dark:text-[#faf9f5]/50">
+              Claude Cowork Handbook ({allDocs.length})
             </p>
-            {allDocs.map((docItem) => (
-              <Link
-                key={docItem.slug}
-                href={`/docs/${docItem.slug}`}
-                className={`flex w-full flex-col items-start rounded-xl px-3 py-2 text-left transition ${
-                  slug === docItem.slug
-                    ? "bg-[#d97757]/12 text-[#a84927] dark:bg-[#d97757]/18 dark:text-[#f0a58b]"
-                    : "text-[#141413]/75 hover:bg-[#e8e6dc]/50 dark:text-[#faf9f5]/75 dark:hover:bg-white/5"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  {iconMap[docItem.slug] || <BookOpen className="h-4 w-4 shrink-0" />}
-                  <span className="text-sm font-medium leading-snug">{docItem.title}</span>
-                </div>
-              </Link>
-            ))}
+            {docSections.map((group) => {
+              const isCurrentGroup = group.slugs.some((entry) => entry === slug);
+              const groupDocs = group.slugs
+                .map((entry) => docBySlug.get(entry))
+                .filter((item): item is NonNullable<typeof item> => Boolean(item));
+              return (
+                <details
+                  key={group.id}
+                  open={isCurrentGroup}
+                  className="group rounded-xl border border-transparent open:border-[#e8e6dc] open:bg-[#faf9f5]/60 dark:open:border-white/10 dark:open:bg-white/[0.02]"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#141413]/70 hover:bg-[#e8e6dc]/45 dark:text-[#faf9f5]/75 dark:hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+                    <span>{group.label}</span>
+                    <span className="flex items-center gap-1.5 text-[11px] font-normal opacity-70">
+                      {groupDocs.length}
+                      <ChevronRight className="h-3.5 w-3.5 transition group-open:rotate-90" />
+                    </span>
+                  </summary>
+                  <div className="space-y-0.5 px-1.5 pb-2 pt-1">
+                    {groupDocs.map((docItem) => (
+                      <Link
+                        key={docItem.slug}
+                        href={`/docs/${docItem.slug}`}
+                        className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm transition ${
+                          slug === docItem.slug
+                            ? "bg-[#d97757]/12 font-semibold text-[#a84927] dark:bg-[#d97757]/18 dark:text-[#f0a58b]"
+                            : "text-[#141413]/75 hover:bg-[#e8e6dc]/50 dark:text-[#faf9f5]/75 dark:hover:bg-white/5"
+                        }`}
+                      >
+                        {iconMap[docItem.slug] || <BookOpen className="h-3.5 w-3.5 shrink-0 opacity-70" />}
+                        <span className="leading-snug">{docItem.title}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
           </nav>
         </aside>
 
         {/* Main Content */}
-        <main className="min-w-0 flex-1 px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
+        <main className="min-w-0 flex-1 px-4 py-10 sm:px-6 lg:px-12 lg:py-12">
           <div className="mx-auto max-w-3xl">
             <div className="mb-8">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#c15f3c] dark:text-[#d97757]">
-                Guide {doc.order} of {allDocs.length}
-              </p>
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#c15f3c] dark:text-[#d97757]">
+                <span>{section?.label ?? "Claude Cowork Guide"}</span>
+                <span className="opacity-40">·</span>
+                <span className="text-[#141413]/55 dark:text-[#faf9f5]/55">Guide {doc.order} of {allDocs.length}</span>
+                <span className="opacity-40">·</span>
+                <span className="text-[#141413]/55 dark:text-[#faf9f5]/55">{readingMinutes} min read</span>
+              </div>
               <h1 className="font-serif text-3xl font-medium tracking-tight text-[#141413] sm:text-4xl dark:text-[#faf9f5]">
                 {doc.title}
               </h1>
             </div>
+
+            {slug === "plans-and-pricing" && <PricingComparisonCards />}
 
             <section className="mb-8 rounded-2xl border border-[#e8e6dc] border-l-4 border-l-[#d97757] bg-white p-5 shadow-2xs dark:border-white/10 dark:border-l-[#d97757] dark:bg-[#1c1b19]" aria-labelledby="quick-answer">
               <h2 id="quick-answer" className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c15f3c] dark:text-[#d97757]">

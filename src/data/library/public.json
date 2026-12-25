@@ -3055,6 +3055,80 @@
         "product analytics MCP"
       ],
       "publicationStatus": "published"
+    },
+    {
+      "slug": "make-mcp",
+      "name": "Make MCP",
+      "summary": "Connect Make (formerly Integromat) scenarios to Claude Cowork so Make handles deterministic webhook triggers while Cowork synthesizes messy documents.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://developers.make.com/mcp-server",
+      "homepage": "https://www.make.com/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "Make publishes an official MCP server that exposes approved on-demand scenarios as callable tools in Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Scoped Make MCP token limited to explicitly enabled on-demand scenarios"
+      ],
+      "risks": [
+        "Triggering write-enabled Make scenarios without confirmation can mutate external CRM, billing, or messaging apps"
+      ],
+      "safeTest": "Enable one read-only Make scenario that returns a known test record and verify the exact JSON payload before enabling write scenarios.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "weekly-report"
+      ],
+      "keywords": [
+        "Make MCP",
+        "Claude Cowork Make",
+        "Make.com MCP server"
+      ],
+      "publicationStatus": "published"
+    },
+    {
+      "slug": "n8n-mcp",
+      "name": "n8n MCP",
+      "summary": "Bridge self-hosted or cloud n8n workflows with Claude Cowork using n8n's MCP Server Trigger node for hybrid deterministic + agentic pipelines.",
+      "type": "mcp",
+      "sourceClass": "vendor",
+      "sourceUrl": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/",
+      "homepage": "https://n8n.io/",
+      "compatibility": [
+        "cowork",
+        "claude-web",
+        "claude-code"
+      ],
+      "compatibilityEvidence": "n8n provides an official built-in MCP Server Trigger node to expose curated workflows to MCP clients such as Claude.",
+      "verificationStatus": "source-reviewed",
+      "checkedAt": "2026-12-25",
+      "permissions": [
+        "Bearer or header-authenticated access to the specific n8n MCP Server Trigger webhook"
+      ],
+      "risks": [
+        "Exposing an unauthenticated or overly broad n8n workflow can trigger unintended downstream API writes"
+      ],
+      "safeTest": "Expose one read-only n8n workflow that queries a single mock row and confirm authentication rejects missing tokens.",
+      "categories": [
+        "build-automate",
+        "business-operations"
+      ],
+      "scenarios": [
+        "weekly-report"
+      ],
+      "keywords": [
+        "n8n MCP",
+        "Claude Cowork n8n",
+        "n8n MCP server trigger"
+      ],
+      "publicationStatus": "published"
     }
   ]
 }
