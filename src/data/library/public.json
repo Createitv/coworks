@@ -1214,8 +1214,8 @@
     },
     {
       "slug": "google-analytics-mcp",
-      "name": "Google Analytics MCP",
-      "summary": "Query approved analytics properties for reporting and marketing-performance review.",
+      "name": "Google Analytics MCP (GA4)",
+      "summary": "Connect Google Analytics 4 (GA4) to Claude Cowork and Claude Code via MCP to query sessions, landing pages, conversion funnels, and traffic sources with read-only checks.",
       "type": "mcp",
       "sourceClass": "vendor",
       "sourceUrl": "https://developers.google.com/analytics",
@@ -1223,16 +1223,16 @@
         "cowork",
         "claude-code"
       ],
-      "compatibilityEvidence": "This entry covers a vendor-owned analytics connection pattern; the exact MCP implementation must be reviewed before connection.",
+      "compatibilityEvidence": "Vendor-documented Google Analytics Data API and GA4 MCP server pattern; verify the exact package, OAuth scopes, and read-only property access before connecting.",
       "verificationStatus": "source-reviewed",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-25",
       "permissions": [
-        "Analytics properties visible to the connected Google identity"
+        "Read-only Analytics Data API access to approved GA4 properties visible to the connected Google account"
       ],
       "risks": [
-        "Metric definitions, attribution, and date ranges can be misinterpreted"
+        "Metric definitions, attribution windows, sampling, and date ranges can be misinterpreted without comparing against the GA4 UI"
       ],
-      "safeTest": "Read sessions for one known property and date, then compare with the Analytics interface.",
+      "safeTest": "Query sessions and top landing pages for one known GA4 property over the last 7 days, then cross-check the totals directly in the Google Analytics interface.",
       "categories": [
         "research-marketing",
         "business-operations"
@@ -1241,7 +1241,10 @@
         "weekly-report"
       ],
       "keywords": [
-        "Google Analytics MCP Claude"
+        "Google Analytics MCP",
+        "GA4 MCP",
+        "Google Analytics 4 MCP Claude",
+        "Google Analytics MCP Claude Cowork"
       ],
       "publicationStatus": "published"
     },

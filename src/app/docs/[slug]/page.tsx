@@ -126,6 +126,54 @@ const docFaqMap: Record<string, { question: string; answer: string }[]> = {
         "Keep at most 2 to 3 relevant MCP servers active per workflow. Enabling too many connectors adds tool schema overhead, lowers tool-selection precision, and widens permission blast radius.",
     },
   ],
+  "google-workspace-connector": [
+    {
+      question: "How do I connect Gmail, Google Drive, and Calendar to Claude Cowork?",
+      answer:
+        "Open Customize -> Connectors in Claude, choose Gmail, Google Drive, or Google Calendar, and sign in to the intended Google account. Run a read-only test on one known message, file, or event before allowing drafts or edits.",
+    },
+    {
+      question: "Why can't Claude Cowork access my Google Workspace files?",
+      answer:
+        "In managed Team or Enterprise organizations, both the Google Workspace administrator and the Claude workspace owner may need to approve the connector. Also verify that the connected Google account can open the target file directly.",
+    },
+  ],
+  "microsoft-365-connector": [
+    {
+      question: "What Microsoft 365 apps work with Claude Cowork?",
+      answer:
+        "Anthropic documents Microsoft 365 connector support for Outlook, Calendar, OneDrive, SharePoint, and Microsoft Teams, scoped to the permissions of the connected personal or work/school Microsoft account.",
+    },
+    {
+      question: "Why does Microsoft 365 connector ask for admin consent?",
+      answer:
+        "Work and school Microsoft accounts belong to a Microsoft Entra tenant. Both a Microsoft Entra administrator and a Claude Team or Enterprise workspace owner may need to approve the integration before it returns data.",
+    },
+  ],
+  "plugins-and-connectors": [
+    {
+      question: "What is the difference between a Claude plugin, connector, and skill?",
+      answer:
+        "A connector grants Claude access to an external service (such as Gmail, Drive, or Slack), a skill provides reusable task instructions, and a plugin bundles skills, commands, and connectors into one installable workflow package.",
+    },
+    {
+      question: "How should I test a new Claude Cowork plugin safely?",
+      answer:
+        "Inspect its included skills and requested permissions first, connect only the intended account, and run a narrow read-only query on one known document or record before approving any write actions.",
+    },
+  ],
+  troubleshooting: [
+    {
+      question: "Why is Claude Cowork not showing up in my account?",
+      answer:
+        "You may be on the unified Claude interface where Cowork runs directly in the main chat box, signed into a Free account instead of a paid plan, running an older Claude Desktop build, or inside a work workspace where an admin has not enabled Cowork.",
+    },
+    {
+      question: "Why can't Claude Cowork read files in my local folder?",
+      answer:
+        "Confirm Claude Desktop is open, the folder is explicitly connected in the current session, and the files are stored locally on disk rather than as online-only iCloud or OneDrive placeholders.",
+    },
+  ],
   comparison: [
     {
       question: "How does Claude Cowork compare to ChatGPT, Copilot, and Gemini?",
@@ -337,7 +385,27 @@ export default async function DocPage({ params }: PageProps) {
                   </ul>
                 </div>
               )}
-              <p className="mt-3 text-xs"><a href={`/knowledge/${slug}.md`} rel="nofollow" className="text-[#141413]/60 underline underline-offset-4 hover:text-[#c15f3c] dark:text-[#faf9f5]/60 dark:hover:text-[#d97757]">Read this guide as Markdown</a></p>
+              <p className="mt-3 text-xs"><a href={`/knowledge/${slug}.md`} rel="nofollow" data-track="doc_markdown_click" className="text-[#141413]/60 underline underline-offset-4 hover:text-[#c15f3c] dark:text-[#faf9f5]/60 dark:hover:text-[#d97757]">Read this guide as Markdown</a></p>
+              {relatedDocs.length > 0 && (
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#e8e6dc] pt-3 text-xs dark:border-white/10">
+                  <span className="font-semibold uppercase tracking-[0.14em] text-[#141413]/55 dark:text-[#faf9f5]/55">Next step:</span>
+                  <Link
+                    href={`/docs/${relatedDocs[0].slug}`}
+                    data-track="doc_quick_next"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#faf9f5] px-3 py-1 font-medium text-[#141413] ring-1 ring-[#e8e6dc] transition hover:ring-[#d97757] dark:bg-white/5 dark:text-[#faf9f5] dark:ring-white/15"
+                  >
+                    {relatedDocs[0].title}
+                    <ChevronRight className="h-3.5 w-3.5 text-[#c15f3c] dark:text-[#d97757]" />
+                  </Link>
+                  <Link
+                    href="/docs/templates"
+                    data-track="doc_quick_templates"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium text-[#141413]/75 underline underline-offset-4 hover:text-[#c15f3c] dark:text-[#faf9f5]/75 dark:hover:text-[#d97757]"
+                  >
+                    Copy prompt templates
+                  </Link>
+                </div>
+              )}
             </section>
             <DocIllustration slug={slug} />
 
@@ -351,7 +419,7 @@ export default async function DocPage({ params }: PageProps) {
                 <h2 className="font-semibold">Watch a walkthrough</h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   {relatedVideos.map((video) => (
-                    <li key={video.slug}><Link href={videoPath(video)} className="underline underline-offset-4">{video.title}</Link></li>
+                    <li key={video.slug}><Link href={videoPath(video)} data-track="doc_related_video" className="underline underline-offset-4">{video.title}</Link></li>
                   ))}
                 </ul>
               </nav>
@@ -362,7 +430,7 @@ export default async function DocPage({ params }: PageProps) {
                 <ul className="mt-3 space-y-2 text-sm">
                   {relatedDocs.map((entry) => (
                     <li key={entry.slug}>
-                      <Link href={`/docs/${entry.slug}`} className="underline underline-offset-4">{entry.title}</Link>
+                      <Link href={`/docs/${entry.slug}`} data-track="doc_related_guide" className="underline underline-offset-4">{entry.title}</Link>
                     </li>
                   ))}
                 </ul>
@@ -375,6 +443,7 @@ export default async function DocPage({ params }: PageProps) {
               {prevDoc && (
                 <Link
                   href={`/docs/${prevDoc.slug}`}
+                  data-track="doc_prev_click"
                   className="flex items-center gap-2 text-sm text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
                 >
                   <ChevronRight className="h-4 w-4 rotate-180" />
@@ -385,6 +454,7 @@ export default async function DocPage({ params }: PageProps) {
               {nextDoc && (
                 <Link
                   href={`/docs/${nextDoc.slug}`}
+                  data-track="doc_next_click"
                   className="flex items-center gap-2 text-sm text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
                 >
                   <span className="max-w-[150px] truncate">{nextDoc.title}</span>

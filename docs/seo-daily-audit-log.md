@@ -22,3 +22,23 @@ Tracks twice-daily (`0 9,21 * * *`) Google Search Console traffic audits, compet
 - **Next run focus**:
   - Monitor GSC re-indexation of the 90 newly added URLs.
   - Track recovery of homepage (`claude cowork`, `open claude cowork`) and CTR lift on `/docs/plans-and-pricing`, `/docs/setup`, `/docs/google-workspace-connector`, `/docs/scheduled-tasks`, and `/docs/comparison`.
+
+---
+
+## 2026-12-25 (GSC + OmniPanel Analytics Audit & Optimization)
+
+- **GSC metrics**:
+  - **28-day (2026-11-26 – 2026-12-23)**: Clicks `155`, Impressions `43,200`, CTR `0.4%`, Avg Position `13.8`.
+  - **7-day (2026-12-17 – 2026-12-23)**: Clicks `29`, Impressions `9,800`, CTR `0.3%`, Avg Position `11.3` (improved from `13.8`).
+  - **Indexing**: `180` indexed (up from `100` on Dec 15), `77` not indexed (`72` intentionally noindexed `/knowledge/*.md`, `4` redirects, `1` 404 at `/month`).
+  - **Top CTR bottlenecks**: `/docs/plans-and-pricing` (6,511 imp, 0.3% CTR, pos 7.9; `is claude cowork free` 526 imp / 0 clicks), `/docs/setup` (3,081 imp, 0.3% CTR, pos 10.1), `/docs/google-workspace-connector` (1,525 imp, 0.4% CTR, pos 7.9), `/docs/plugins-and-connectors` (1,396 imp, 0.5% CTR, pos 10.2), `/docs/troubleshooting` (1,363 imp, 0.4% CTR, pos 10.0), `/docs/microsoft-365-connector` (1,282 imp, 0.4% CTR, pos 12.5), plus rising query `google analytics mcp` (393 imp, 0 clicks, pos 23.8).
+- **OmniPanel 7-day metrics (since Dec 22 integration)**:
+  - `269` UV, `306` PV, `289` sessions, Bounce Rate `91%`, Avg Duration `11s`, `0` frontend errors.
+  - Real-user Web Vitals (P75): TTFB `714ms`, FCP `1596ms` (P95 `3368ms`), LCP `899ms`, INP `40ms`, CLS `0.000`.
+  - Business Events: `0` (existing `data-track` attributes were not wired to `window.omnipanel.track()`).
+- **Optimizations shipped**:
+  - Fixed GSC 404 by adding a permanent `301` redirect from `/month` → `/docs/plans-and-pricing` in `next.config.ts`.
+  - Eliminated render-blocking Google Fonts `<link>` in `src/app/layout.tsx` by migrating `Lora` to `next/font/google` (`--font-lora`, `display: "swap"`) to improve FCP.
+  - Wired `[data-track]` clicks to `window.omnipanel.track()` via `OmniPanelEvents.tsx`, enabled `data-track-outgoing-links="true"`, and added a contextual "Next step" bar inside doc Quick Answer cards to reduce bounce rate.
+  - Added `FAQJsonLd` to `/docs/google-workspace-connector`, `/docs/microsoft-365-connector`, `/docs/plugins-and-connectors`, and `/docs/troubleshooting`; sharpened CTR titles/descriptions and expanded `/docs/troubleshooting` depth.
+  - Upgraded `google-analytics-mcp` in `src/data/library/editorial.json` (`Google Analytics MCP (GA4)`) for `google analytics mcp` / `ga4 mcp` search intent and republished `public.json`.

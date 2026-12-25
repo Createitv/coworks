@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/login", destination: "/docs", permanent: true },
+      { source: "/month", destination: "/docs/plans-and-pricing", permanent: true },
     ];
   },
   reactCompiler: true,

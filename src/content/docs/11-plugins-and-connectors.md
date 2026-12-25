@@ -1,6 +1,11 @@
 ---
-title: "Claude Cowork Plugins, Skills, and Connectors"
-description: "Understand the difference between Claude Cowork plugins, skills, and connectors. Install a plugin and verify access with a read-only test."
+title: "Claude Cowork Plugins vs Connectors vs Skills (2026 Setup Guide)"
+description: "Compare Claude plugins, connectors, and skills side by side. Learn when to install each, how to add a plugin in Customize, and how to run a safe read-only test."
+keywords:
+  - "Claude plugin vs connector"
+  - "Claude Cowork plugins"
+  - "Claude Cowork connectors"
+  - "Claude Cowork skills"
 slug: "plugins-and-connectors"
 order: 11
 answer: "A connector gives Cowork access to a service, a skill supplies reusable instructions, and a plugin can bundle skills, commands, and connections. Inspect the components and permissions before installation."

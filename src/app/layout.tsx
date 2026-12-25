@@ -1,10 +1,19 @@
 import { siteBrand, siteURL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
+import { Lora } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { OmniPanelEvents } from "@/components/analytics/OmniPanelEvents";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-lora",
+  display: "swap",
+});
 
 const siteTitle = "Claude Cowork Guide: How to Open It, Pricing & Examples";
 const siteDescription =
@@ -84,14 +93,8 @@ export default function RootLayout({
   `;
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={lora.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <OrganizationJsonLd
           name="Coworks.dev"
@@ -109,6 +112,7 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <GoogleAnalytics gaId={gaId} />
+        <OmniPanelEvents />
         <Script
           id="omnipanel"
           src="https://api-dash.lingxiaoyao.cn/omnipanel.js"
@@ -119,6 +123,7 @@ export default function RootLayout({
           data-app-version={process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || "local"}
           data-routing="history"
           data-include-search="false"
+          data-track-outgoing-links="true"
         />
         <Analytics />
       </body>

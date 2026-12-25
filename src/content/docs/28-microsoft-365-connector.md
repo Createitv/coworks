@@ -1,10 +1,11 @@
 ---
-title: "Connect Microsoft 365 to Claude Cowork"
-description: "Set up the Microsoft 365 connector for Claude Cowork and verify Outlook, OneDrive, SharePoint, Calendar, or Teams access with safe tests."
+title: "Claude Cowork Microsoft 365 Connector: Outlook, OneDrive & Teams"
+description: "Connect Outlook, OneDrive, SharePoint, Calendar, and Teams to Claude Cowork. Includes personal vs Microsoft Entra admin setup and safe read-only tests."
 keywords:
   - "Claude Cowork Microsoft 365 connector"
   - "Claude Cowork Outlook connector"
   - "Claude Cowork OneDrive connector"
+  - "Claude Cowork Teams connector"
 slug: "microsoft-365-connector"
 order: 28
 answer: "Connect Microsoft 365 from Claude's connector settings, choose the correct personal or work account, and complete any required organization and Microsoft Entra approval. Test one known read result in Outlook, OneDrive, SharePoint, Calendar, or Teams before enabling write actions."
